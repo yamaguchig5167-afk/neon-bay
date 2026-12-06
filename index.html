@@ -64,6 +64,12 @@
   .bub.fx{background:none;box-shadow:none;font-size:22px;padding:0;text-shadow:0 2px 3px rgba(0,0,0,.5)}.bub.fx::after{display:none}
   .bub.me{background:#ffd84d}.bub.me::after{border-top-color:#ffd84d}
   .bub.cop{background:#4cc3ff}.bub.cop::after{border-top-color:#4cc3ff}
+  #ach{top:64px;left:50%;transform:translate(-50%,-20px);padding:9px 18px 9px 14px;border-radius:999px;background:linear-gradient(90deg,#ffd84d,#ff9a3d);color:#1a1206;font-weight:900;font-size:16px;opacity:0;transition:opacity .35s,transform .35s;white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+  #ach.show{opacity:1;transform:translate(-50%,0)}
+  #achList{margin:-12px auto 22px;font-size:12px;max-width:600px;line-height:1.9}
+  #achList span{display:inline-block;margin:2px 3px;padding:1px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.22);opacity:.45}
+  #achList span.on{opacity:1;border-color:#ffd84d;color:#ffd84d}
+  @media (max-height:520px),(max-width:600px){#ach{top:48px;font-size:13px}#achList{margin:-4px auto 10px;font-size:10px}}
   #loading{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:20;background:#05060a;font-size:18px;letter-spacing:4px}
   /* ---------- touch / phone ---------- */
   html,body{touch-action:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
@@ -123,17 +129,18 @@
 <div id="topright" class="hud"><div id="money">$500</div><div id="stars"></div><div id="clock"></div></div>
 <div id="evade" class="hud"><div>マナー警備ロボをまけ！</div><div class="bar"><i></i></div></div>
 <div id="mission" class="hud"></div>
+<div id="ach" class="hud"></div>
 <div id="toast" class="hud"><div class="big"></div><div class="sub"></div></div>
 <div id="speedo" class="hud"><span id="spd">0</span><small>km/h</small></div>
 <div id="hint" class="hud"></div>
-<div id="help" class="hud">WASD 移動 ／ F 乗降 ／ Space ハンドブレーキ・ジャンプ<br>H クラクション（みんな踊る） ／ G ステージ（K-POP風ダンス） ／ T 時間 ／ R 雨 ／ C カメラ ／ Q 画質：<span id="qlabel">最高</span></div>
+<div id="help" class="hud">WASD 移動 ／ F 乗降 ／ Space ハンドブレーキ・ジャンプ<br>H クラクション（みんな踊る） ／ G ステージ（K-POP風ダンス） ／ T 時間 ／ R 雨 ／ C カメラ ／ V 帽子 ／ Q 画質：<span id="qlabel">最高</span></div>
 <div id="touch"></div>
 <div id="stickHint">左側を<br>ドラッグで移動</div><div id="stickBase"></div><div id="stickKnob"></div>
 <div id="bF" class="tbtn" data-k="KeyF"><b>⇄</b>乗る<br>降りる</div>
 <div id="bJ" class="tbtn" data-k="Space"><b>⤒</b>ジャンプ<br>ブレーキ</div>
 <div id="bH" class="tbtn" data-k="KeyH"><b>♪</b></div>
 <div id="bD" class="tbtn" data-k="KeyG"><b>💃</b>ステージ</div>
-<div id="tmenu"><span data-k="KeyC">カメラ</span><span data-k="KeyT">時間</span><span data-k="KeyR">雨</span><span data-k="KeyQ">画質</span></div>
+<div id="tmenu"><span data-k="KeyC">カメラ</span><span data-k="KeyT">時間</span><span data-k="KeyR">雨</span><span data-k="KeyV">🎩 帽子</span><span data-k="KeyQ">画質</span></div>
 <div id="busted"><div class="big">つかまった！</div><div class="sub">反省ダンス中…　罰金として所持金の 10% を払った</div></div>
 <div id="bubbles"></div>
 <div id="overlay"><div class="panel">
@@ -144,7 +151,7 @@
     <tr class="tc"><td>右側をドラッグ</td><td>視点を回す</td></tr>
     <tr class="tc"><td>ボタン</td><td>乗る・降りる ／ ジャンプ・ブレーキ ／ ♪ クラクション（まわりのロボが踊る）</td></tr>
     <tr class="tc"><td>💃 ステージ</td><td>近くのロボがバックダンサーになって、K-POP風のダンスを1曲踊る</td></tr>
-    <tr class="tc"><td>画面下</td><td>カメラ ／ 時間 ／ 雨 ／ 画質</td></tr>
+    <tr class="tc"><td>画面下</td><td>カメラ ／ 時間 ／ 雨 ／ 🎩 帽子（お金で買える）／ 画質</td></tr>
     <tr class="pc"><td>W A S D</td><td>歩く ／ 運転（矢印キーも可）</td></tr>
     <tr class="pc"><td>マウス</td><td>視点（画面クリックで固定・Escで解除）</td></tr>
     <tr class="pc"><td>Shift</td><td>ダッシュ</td></tr>
@@ -152,12 +159,14 @@
     <tr class="pc"><td>F</td><td>車に乗る・降りる（道を走る車にも「どうぞ」と乗せてもらえる）</td></tr>
     <tr class="pc"><td>H</td><td>クラクション。まわりのロボが踊りだして、おひねりをくれる</td></tr>
     <tr class="pc"><td>G</td><td>ステージ。近くのロボがバックダンサーになって、K-POP風のダンスを1曲踊る</td></tr>
+    <tr class="pc"><td>V</td><td>帽子を替える（まだ持っていない帽子は、お金が足りれば買う）</td></tr>
     <tr class="pc"><td>T ／ R</td><td>時間を進める ／ 雨を降らせる・止める</td></tr>
     <tr class="pc"><td>Q</td><td>画質の切り替え（最高・高・低）</td></tr>
     <tr><td>仕事</td><td>地図の<span style="color:#3dff8a">緑</span>＝配達 <span style="color:#ff8ad8">ピンク</span>＝プリン配達（ゆらすと崩れる） <span style="color:#33ccff">青</span>＝レース</td></tr>
     <tr><td>ビーチボール</td><td>浜辺と公園の巨大ボールは、蹴っても車でつついても飛んでいく</td></tr>
     <tr><td>おさわがせ度 ★</td><td>ロボをはね飛ばすと上がり、マナー警備ロボが来る。止まるとつかまって反省ダンス</td></tr>
   </table>
+  <div id="achList"></div>
   <button id="start">▶ プレイ開始</button>
   <div id="iosTip"><b>アドレスバーを消して全画面で遊ぶには</b><br>① 画面下の共有ボタン（□に↑）をタップ<br>② 「ホーム画面に追加」→「追加」<br>③ ホーム画面の <b>NEON BAY</b> アイコンから起動</div>
   <div class="note">PC はキーボード＋マウス、スマホは横画面のタッチ操作で遊べます。音が出ます。重いときは画質を下げてください（PC は Q キー、スマホは画面下の「画質」）。</div>
@@ -755,7 +764,7 @@ class Ped{
   rejoin(){this.B=nearestBlock(this.x,this.z);this.s=ringProject(this.B,this.x,this.z);this.state='walk';this.p.rotation.set(0,this.h,0);this.p.userData.sh.visible=true;}
   flee(fx,fz,t=5){if(this.state==='down'||this.state==='idol'||this.state==='fan')return;const dx=this.x-fx,dz=this.z-fz,d=Math.hypot(dx,dz)||1;this.state='flee';this.t=t;this.vx=dx/d*5.5;this.vz=dz/d*5.5;}
   knock(vx,vz,line=true){if(this.state==='down')return;this.state='down';this.t=4.2;this.vx=vx*0.7;this.vz=vz*0.7;this.vy=7+Math.hypot(vx,vz)*0.22;this.spin=MR(7,11);this.p.userData.sh.visible=false;this.bounces=0;this.dizzy=false;
-    sfx.boing(1);if(line)say(this,mpick(LINES.hit),1.6);}
+    sfx.boing(1);if(line)say(this,mpick(LINES.hit),1.6);achEvt('fly');}
   pop(vx,vz){this.state='down';this.t=3.2;this.vx=vx;this.vz=vz;this.vy=9;this.spin=MR(9,13);this.p.userData.sh.visible=false;this.bounces=0;this.dizzy=false;}
   dance(t,style){if(this.state==='down'||this.state==='idol'||this.state==='fan')return;this.state='dance';this.t=t;this.style=style??MRI(0,2);this.dt0=Math.random()*3;}
   update(dt){
@@ -932,6 +941,8 @@ const startCar=new Car('sports','#b0124f');startCar.x=46;startCar.z=407;startCar
 for(let i=0;i<14;i++){const c=new Car(mpick(['sedan','sports','van','sedan']));const p=randomLaneSpawn(30,900);if(!p)continue;const d=DIRS[p.di],r=rightOf(d);
   c.x=p.x+r[0]*3.2;c.z=p.z+r[1]*3.2;c.h=Math.atan2(d[0],d[1]);c.mode='idle';cars.push(c);}
 for(let i=0;i<70;i++)peds.push(new Ped(blocks[MRI(0,blocks.length-1)]));
+// some townsfolk wear hats too (lives under the near-LOD root, so far robots stay cheap)
+peds.forEach((p,i)=>{if(i%6===0){const h=makeHat([1,2,3,6][(i/6)%4]);h.position.y=0.21;h.traverse(o=>{o.castShadow=false;});p.p.userData.head.add(h);}});
 const headSpot=new THREE.SpotLight(0xfff0d8,0,80,0.5,0.5,1.2);const spotTarget=new THREE.Object3D();
 
 // ================= rain =================
@@ -974,7 +985,7 @@ function setCP(){if(cpMesh)scene.remove(cpMesh);if(cpNext)scene.remove(cpNext);c
   const c=job.cps[job.idx];cpMesh=makeBeam(0xffd84d,60,3.4);cpMesh.position.set(c.x,0,c.z);
   const n=job.cps[job.idx+1];if(n){cpNext=makeBeam(0xffd84d,25,2.2);cpNext.position.set(n.x,0,n.z);cpNext.children[0].material.opacity=0.12;}}
 function endJob(ok){if(ok){const bonus=Math.round(job.time*6)+(job.type==='hot'?Math.round((100-job.wob)*4):0);money+=job.reward+bonus;
-    toast(job.type==='hot'?'プリン、無事にお届け！':'ミッション完了',`報酬 $${job.reward.toLocaleString()} ＋ ボーナス $${bonus.toLocaleString()}`);sfx.beep([523,659,784,1046]);say(player,job.type==='hot'?'ぷるっぷる〜！':'まいどあり〜！',2,'me');}
+    toast(job.type==='hot'?'プリン、無事にお届け！':'ミッション完了',`報酬 $${job.reward.toLocaleString()} ＋ ボーナス $${bonus.toLocaleString()}`);sfx.beep([523,659,784,1046]);say(player,job.type==='hot'?'ぷるっぷる〜！':'まいどあり〜！',2,'me');if(job.type==='hot'){achEvt('pudding');if(job.wob<20)achEvt('pudding0');}if(job.type==='race')achEvt('race');saveGame();}
   else{toast('ミッション失敗','時間切れ');sfx.beep([300,220]);}job=null;setCP();}
 const navArrow=new THREE.Mesh(new THREE.ConeGeometry(0.55,1.6,10).rotateX(Math.PI/2),new THREE.MeshBasicMaterial({color:new THREE.Color(2.4,2,0.4),fog:false}));scene.add(navArrow);
 
@@ -1039,7 +1050,7 @@ let tipCD=0;
 function hornParty(){const P=playerPos();let n=0;
   for(const p of peds){if(p.state==='down'||Math.hypot(p.x-P.x,p.z-P.z)>22)continue;p.dance(MR(3.5,5));n++;if(Math.random()<0.45)say(p,mpick(LINES.dance),1.8);}
   if(player.mode==='foot'){player.danceT=3;player.danceS=MRI(0,2);}
-  sfx.tune();
+  sfx.tune();if(n)achEvt('dance',n);
   if(n&&tipCD<=0){const tip=n*5;money+=tip;tipCD=6;hintMsg(`おひねり +$${tip}（${n}体が踊った）`);}}
 
 // ================= idol stage: original K-pop style routine (8 moves x 4 beats, 120 BPM) =================
@@ -1086,7 +1097,7 @@ function startStage(){if(stage.on||player.mode!=='foot'||stage.cd>0)return;
 function endStage(ok){if(!stage.on)return;stage.on=false;stage.cd=3;sfx.stopSong(stage.gain);stage.gain=null;
   for(const p of stage.dancers)if(p.state==='idol'){p.rejoin();if(ok&&Math.random()<0.6)say(p,mpick(['たのしかった！','またやろう！','汗かいた（オイル）','センター最高！']),2.2);}
   for(const p of stage.fans)if(p.state==='fan')p.rejoin();
-  if(ok){const n=stage.dancers.length+stage.fans.length,pay=40+n*15;money+=pay;toast('ステージ大成功！',`投げ銭 +$${pay}`);sfx.beep([523,659,784,1046,1318]);say(player,'ありがとう〜！',2.2,'me');}
+  if(ok){achEvt('stage');if(stage.dancers.length>=7)achEvt('stage7');const n=stage.dancers.length+stage.fans.length,pay=40+n*15;money+=pay;toast('ステージ大成功！',`投げ銭 +$${pay}`);sfx.beep([523,659,784,1046,1318]);say(player,'ありがとう〜！',2.2,'me');}
   else toast('ステージ中断','また踊ろう');}
 function updateStage(dt){stage.cd=Math.max(0,stage.cd-dt);if(!stage.on)return;
   const beat=stageBeat();
@@ -1096,6 +1107,58 @@ function updateStage(dt){stage.cd=Math.max(0,stage.cd-dt);if(!stage.on)return;
   else{const yaw=animIdol(playerMesh,beat,dt,1);playerMesh.rotation.y=player.h+yaw;
     const mi=Math.floor(beat/4)%8;if(mi!==stage.lastM){stage.lastM=mi;hintMsg(`${mi+1}/8　${IDOL_MOVES[mi]}`);}}
   stage.cheer-=dt;if(stage.cheer<=0&&beat>0){stage.cheer=MR(0.8,1.6);const f=stage.fans.filter(p=>p.state==='fan');if(f.length)say(mpick(f),mpick(['キャー！','かわいい！','センター！','もう一回！','ペンライト持ってくればよかった','推せる…！','👏👏']),1.6);}}
+
+// ================= hats, achievements, save =================
+const HATS=[{n:'なし',p:0},{n:'パーティー帽',p:100},{n:'頭の花',p:250},{n:'カラーコーン',p:400},{n:'王冠',p:700},{n:'プリン帽',p:1000},{n:'ロボアフロ',p:1500},{n:'ミニUFO',p:2500}];
+function makeHat(i){const g=new THREE.Group();const M=(c,r=0.5,e=0)=>new THREE.MeshStandardMaterial({color:c,roughness:r,emissive:e?c:0,emissiveIntensity:e});
+  if(i===1){const c=cv(64);const x=c.getContext('2d');for(let k=0;k<8;k++){x.fillStyle=k%2?'#ff4fa3':'#3ee8ff';x.fillRect(0,k*8,64,8);}const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;
+    const cone=new THREE.Mesh(new THREE.ConeGeometry(0.1,0.26,20),new THREE.MeshStandardMaterial({map:t,roughness:0.6}));cone.position.y=0.13;g.add(cone);
+    const pom=new THREE.Mesh(new THREE.SphereGeometry(0.035,10,8),M('#ffd84d'));pom.position.y=0.27;g.add(pom);g.rotation.z=-0.18;}
+  else if(i===2){const stem=new THREE.Mesh(new THREE.CylinderGeometry(0.008,0.008,0.14,6),M('#3aa84a'));stem.position.y=0.07;g.add(stem);
+    for(let k=0;k<6;k++){const pe=new THREE.Mesh(new THREE.SphereGeometry(0.045,10,8),M('#ff7ab8'));pe.scale.set(1,0.45,0.7);const a=k/6*Math.PI*2;pe.position.set(Math.cos(a)*0.05,0.15,Math.sin(a)*0.05);g.add(pe);}
+    const ce=new THREE.Mesh(new THREE.SphereGeometry(0.03,10,8),M('#ffd84d'));ce.position.y=0.155;g.add(ce);g.position.x=0.06;g.rotation.z=-0.3;}
+  else if(i===3){const cone=new THREE.Mesh(new THREE.ConeGeometry(0.11,0.3,20),M('#ff6a1a',0.6));cone.position.y=0.15;g.add(cone);
+    const band=new THREE.Mesh(new THREE.CylinderGeometry(0.068,0.078,0.05,20),M('#f4f4f4',0.4,0.15));band.position.y=0.15;g.add(band);
+    const base=new THREE.Mesh(new THREE.BoxGeometry(0.24,0.025,0.24),M('#ff6a1a',0.6));base.position.y=0.012;g.add(base);}
+  else if(i===4){const gold=new THREE.MeshStandardMaterial({color:'#ffc93c',metalness:1,roughness:0.25});
+    const ring=new THREE.Mesh(new THREE.CylinderGeometry(0.11,0.11,0.07,24,1,true),gold);ring.material.side=THREE.DoubleSide;ring.position.y=0.035;g.add(ring);
+    for(let k=0;k<5;k++){const a=k/5*Math.PI*2,sp=new THREE.Mesh(new THREE.ConeGeometry(0.025,0.07,8),gold);sp.position.set(Math.cos(a)*0.1,0.1,Math.sin(a)*0.1);g.add(sp);
+      const jw=new THREE.Mesh(new THREE.SphereGeometry(0.014,8,6),M(k%2?'#ff2d55':'#2d9bff',0.2,0.3));jw.position.set(Math.cos(a)*0.112,0.035,Math.sin(a)*0.112);g.add(jw);}}
+  else if(i===5){const prof=[[0,0],[0.11,0],[0.085,0.1],[0,0.105]].map(([x,y])=>new THREE.Vector2(x,y));
+    const b=new THREE.Mesh(new THREE.LatheGeometry(prof,20),M('#ffd66b',0.3));g.add(b);const cap=new THREE.Mesh(new THREE.CylinderGeometry(0.084,0.088,0.025,20),M('#7a3a10',0.2));cap.position.y=0.1;g.add(cap);
+    const ch=new THREE.Mesh(new THREE.SphereGeometry(0.022,10,8),M('#d8102a',0.2));ch.position.y=0.13;g.add(ch);}
+  else if(i===6){const m=M('#1c1c22',0.9);for(let k=0;k<11;k++){const a=k/11*Math.PI*2,r=k%2?0.09:0.12,b=new THREE.Mesh(new THREE.SphereGeometry(0.075,10,8),m);b.position.set(Math.cos(a)*r,0.06+(k%3)*0.03,Math.sin(a)*r);g.add(b);}
+    const top=new THREE.Mesh(new THREE.SphereGeometry(0.11,12,10),m);top.position.y=0.12;g.add(top);
+    const pick=new THREE.Mesh(new THREE.BoxGeometry(0.02,0.12,0.005),M('#ff4fa3',0.4));pick.position.set(0.07,0.2,-0.05);pick.rotation.z=-0.4;g.add(pick);g.scale.setScalar(1.4);}
+  else if(i===7){const ufo=new THREE.Group();const disk=new THREE.Mesh(new THREE.SphereGeometry(0.15,24,10),new THREE.MeshStandardMaterial({color:'#b8c2cc',metalness:0.9,roughness:0.25}));disk.scale.y=0.25;ufo.add(disk);
+    const dome=new THREE.Mesh(new THREE.SphereGeometry(0.065,16,10,0,Math.PI*2,0,Math.PI/2),new THREE.MeshPhysicalMaterial({color:'#7fe8ff',roughness:0.05,transmission:0.4,transparent:true,opacity:0.8}));dome.position.y=0.02;ufo.add(dome);
+    for(let k=0;k<6;k++){const a=k/6*Math.PI*2,l=new THREE.Mesh(new THREE.SphereGeometry(0.014,6,4),new THREE.MeshBasicMaterial({color:new THREE.Color(k%2?3:0.5,k%2?2.5:2.5,0.5)}));l.position.set(Math.cos(a)*0.13,-0.01,Math.sin(a)*0.13);ufo.add(l);}
+    ufo.position.y=0.2;g.add(ufo);g.userData.spin=ufo;}
+  g.traverse(o=>{if(o.isMesh)o.castShadow=true;});return g;}
+const save={owned:[0],hat:0,ach:{},cnt:{fly:0,dance:0}};
+try{const d=JSON.parse(localStorage.getItem('neonbay.save')||'null');if(d){Object.assign(save,d);save.cnt=Object.assign({fly:0,dance:0},d.cnt||{});if(typeof d.money==='number')money=d.money;}}catch(e){}
+function saveGame(){try{localStorage.setItem('neonbay.save',JSON.stringify({...save,money}));}catch(e){}}
+setInterval(()=>{if(state==='play'){if(money>=3000)unlock('rich');saveGame();}},5000);addEventListener('pagehide',saveGame);
+let hatMesh=null;
+function wearHat(i){if(hatMesh){hatMesh.parent?.remove(hatMesh);hatMesh=null;}save.hat=i;if(i>0){hatMesh=makeHat(i);hatMesh.position.y=0.21;playerMesh.userData.head.add(hatMesh);}}
+let hatCur=-1;
+function nextHat(){if(hatCur<0)hatCur=save.hat;const i=hatCur=(hatCur+1)%HATS.length,h=HATS[i];
+  if(save.owned.includes(i)){wearHat(i);hintMsg(`帽子：${h.n}`);}
+  else if(money>=h.p){money-=h.p;save.owned.push(i);wearHat(i);toast(`${h.n}を買った！`,`-$${h.p.toLocaleString()}`);sfx.beep([660,880,1320]);unlock('hat');if(save.owned.length>=HATS.length)unlock('allhats');say(player,'似合う？',1.8,'me');}
+  else{hintMsg(`🔒 ${h.n}　あと $${(h.p-money).toLocaleString()} で買える（V でとばす）`);}
+  saveGame();}
+const ACH={fly:['初フライト','ロボをボヨンと飛ばした'],fly10:['飛ばし名人','ロボを合計25体飛ばした'],ball:['ボウリング','ビーチボールでロボを倒した'],
+  dance:['ダンスの輪','クラクションで合計30体を踊らせた'],stage:['センターデビュー','ステージを最後まで踊った'],stage7:['フルメンバー','バックダンサー7体でステージ成功'],
+  pudding:['プリン職人','プリン配達に成功'],pudding0:['ぷるぷるゼロ','ぷるぷる20%未満でプリンを届けた'],race:['完走！','レースを完走した'],
+  caught:['反省してます','マナー警備ロボにつかまった'],hat:['おしゃれロボ','帽子を買った'],allhats:['帽子コレクター','帽子を全部そろえた'],rich:['お金持ちロボ','所持金 $3,000 をこえた']};
+let achQ=[],achT=0;
+function unlock(k){if(save.ach[k]||!ACH[k])return;save.ach[k]=1;achQ.push(k);saveGame();renderAch();}
+function achEvt(k,n=1){if(k==='fly'){save.cnt.fly+=n;unlock('fly');if(save.cnt.fly>=25)unlock('fly10');}else if(k==='dance'){save.cnt.dance+=n;if(save.cnt.dance>=30)unlock('dance');}else unlock(k);}
+function updateAch(dt){if(achT>0){achT-=dt;if(achT<=0)$('ach').classList.remove('show');return;}
+  if(achQ.length){const k=achQ.shift();$('ach').textContent=`🏆 実績：${ACH[k][0]}　${ACH[k][1]}`;$('ach').classList.add('show');achT=3.2;sfx.beep([784,988,1175,1568]);}}
+function renderAch(){const ks=Object.keys(ACH),n=ks.filter(k=>save.ach[k]).length;
+  $('achList').innerHTML=`実績 ${n} / ${ks.length}<br>`+ks.map(k=>`<span class="${save.ach[k]?'on':''}" title="${ACH[k][1]}">${save.ach[k]?'🏆 ':''}${ACH[k][0]}</span>`).join('');}
+renderAch();
 // --- giant beach balls ---
 const BALL_R=1.6,balls=[];
 {const c=cv(256);c.height=128;const g=c.getContext('2d');const cols=['#ff4b5c','#ffffff','#ffd23f','#2fa8ff','#ffffff','#38d39f'];
@@ -1126,7 +1189,7 @@ function updateBalls(dt){const P=playerPos();
     // knocks robots over
     const bs=Math.hypot(b.vx,b.vz);
     if(bs>4)for(const p of peds){if(p.state==='down')continue;const dx=p.x-b.x,dz=p.z-b.z;if(Math.abs(dx)>BALL_R+0.5||Math.abs(dz)>BALL_R+0.5)continue;
-      if(Math.hypot(dx,dz)<BALL_R+0.4&&b.y<BALL_R*2.2){p.knock(b.vx*0.8+dx,b.vz*0.8+dz);b.vx*=0.8;b.vz*=0.8;}}
+      if(Math.hypot(dx,dz)<BALL_R+0.4&&b.y<BALL_R*2.2){p.knock(b.vx*0.8+dx,b.vz*0.8+dz);achEvt('ball');b.vx*=0.8;b.vz*=0.8;}}
     for(const o of balls)if(o!==b){const dx=b.x-o.x,dz=b.z-o.z,dy=b.y-o.y,d=Math.hypot(dx,dy,dz);if(d<BALL_R*2&&d>0){const nx=dx/d,ny=dy/d,nz=dz/d,pen=(BALL_R*2-d)/2;
       b.x+=nx*pen;b.y+=ny*pen;b.z+=nz*pen;o.x-=nx*pen;o.y-=ny*pen;o.z-=nz*pen;const rv=(o.vx-b.vx)*nx+(o.vy-b.vy)*ny+(o.vz-b.vz)*nz;if(rv>0){b.vx+=nx*rv;b.vy+=ny*rv;b.vz+=nz*rv;o.vx-=nx*rv;o.vy-=ny*rv;o.vz-=nz*rv;}}}
     b.m.position.set(b.x,b.y,b.z);
@@ -1259,6 +1322,7 @@ function onPress(code){if(state!=='play')return;
   if(code==='KeyQ'){qi=(qi+2)%3;applyQuality();autoQ=-1;toast('画質：'+QNAME[qi],'');}
   if(code==='KeyC')camFar=!camFar;
   if(code==='KeyH')hornParty();
+  if(code==='KeyV')nextHat();
   if(code==='KeyG'){if(stage.on)endStage(false);else startStage();}}
 function toggleCar(){
   if(player.mode==='foot'){let best=null,bd=5;for(const c of cars){const d=Math.hypot(c.x-player.x,c.z-player.z);if(d<bd){bd=d;best=c;}}if(!best)return;
@@ -1398,7 +1462,7 @@ function update(dt){
         if(player.mode==='car'){const c=player.car;c.mode='idle';c.m.g.remove(headSpot);c.m.g.remove(spotTarget);player.mode='foot';player.car=null;playerMesh.visible=true;
           player.x=c.x+Math.cos(c.h)*2.2;player.z=c.z-Math.sin(c.h)*2.2;player.y=c.y;player.h=c.h;resolveStatic(player,0.45);}
         player.vx=player.vz=0;let cop=null,cd=1e9;for(const c of policeCars()){const d=Math.hypot(c.x-player.x,c.z-player.z);if(d<cd){cd=d;cop=c;}}
-        if(cop)say(cop,mpick(LINES.cop),3,'cop',2.4);setTimeout(()=>say(player,'すみませんでした〜',2.2,'me'),900);}}
+        if(cop)say(cop,mpick(LINES.cop),3,'cop',2.4);achEvt('caught');setTimeout(()=>say(player,'すみませんでした〜',2.2,'me'),900);}}
     else{bustT=0;evadeT=0;}
     $('evade').style.display=heat>0&&evadeT>0.5?'block':'none';$('evade').querySelector('i').style.width=(Math.max(0,evadeT)/8*100)+'%';
     if(bustedT>0){if(player.mode==='foot'){animDance(playerMesh,clock*0.8,dt,1);playerMesh.position.set(player.x,player.y,player.z);playerMesh.rotation.y=player.h;}
@@ -1431,7 +1495,7 @@ function update(dt){
     camera.position.copy(camPos);camera.lookAt(camTarget);
     camera.fov=lerp(camera.fov,(camera.aspect<1?80:62)+Math.min(sp,55)*0.3,Math.min(1,dt*3));camera.updateProjectionMatrix();}
   updateBalls(dt);
-  if(state==='play'){tipCD=Math.max(0,tipCD-dt);ambientChat(dt);updatePudding(dt);updateStage(dt);}
+  if(state==='play'){tipCD=Math.max(0,tipCD-dt);ambientChat(dt);updatePudding(dt);updateStage(dt);updateAch(dt);if(hatMesh?.userData.spin)hatMesh.userData.spin.rotation.y+=dt*3;}
   updateBubbles(dt);
   updateEnv(dt,state==='title'?camTarget:P);updateRain(clock);
   if(state==='play'){
@@ -1445,7 +1509,7 @@ function update(dt){
       m.style.borderColor=job.time<10||(job.type==='hot'&&job.wob>70)?'#ff3355':'#ffd84d';}
     else m.style.display='none';
     let h='';if(hintOverride>0){hintOverride-=dt;h=hintText;}
-    else if(player.mode==='foot'){let near=null,bd=5;for(const c of cars){const d=Math.hypot(c.x-player.x,c.z-player.z);if(d<bd){bd=d;near=c;}}if(near)h=`<b>F</b>${near.mode==='traffic'||near.mode==='police'?'乗せてもらう':'乗る'}`;}
+    else if(player.mode==='foot'&&bustedT<=0&&!stage.on){let near=null,bd=5;for(const c of cars){const d=Math.hypot(c.x-player.x,c.z-player.z);if(d<bd){bd=d;near=c;}}if(near)h=`<b>F</b>${near.mode==='traffic'||near.mode==='police'?'乗せてもらう':'乗る'}`;}
     const he=$('hint');if(TOUCH&&h)h=h.replace('<b>F</b>','<b>⇄</b>');he.style.display=h?'block':'none';he.innerHTML=h;$('bF').classList.toggle('ready',!!h&&player.mode==='foot');
     if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0;}
     drawMini(clock);
@@ -1457,9 +1521,9 @@ scene.traverse(o=>{const m=o.material;if(m&&m.isMeshStandardMaterial&&!m.isMeshP
 applyQuality();updateEnvMap();
 window.__booted=true;$('loading').remove();
 requestAnimationFrame(frame);
-$('start').onclick=()=>{sfx.init();timeOfDay=16.6;envTimer=0;state='play';document.body.classList.remove('title');document.body.classList.add('playing');if(TOUCH&&!STANDALONE){try{const de=document.documentElement;(de.requestFullscreen?de.requestFullscreen({navigationUI:'hide'}):de.webkitRequestFullscreen?.())?.then?.(()=>screen.orientation?.lock?.('landscape')?.catch?.(()=>{}))?.catch?.(()=>{});}catch(e){}}$('overlay').style.display='none';camYaw=Math.PI;camera.fov=camera.aspect<1?80:62;lockPtr();
+$('start').onclick=()=>{sfx.init();if(save.hat&&save.owned.includes(save.hat))wearHat(save.hat);else save.hat=0;timeOfDay=16.6;envTimer=0;state='play';document.body.classList.remove('title');document.body.classList.add('playing');if(TOUCH&&!STANDALONE){try{const de=document.documentElement;(de.requestFullscreen?de.requestFullscreen({navigationUI:'hide'}):de.webkitRequestFullscreen?.())?.then?.(()=>screen.orientation?.lock?.('landscape')?.catch?.(()=>{}))?.catch?.(()=>{});}catch(e){}}$('overlay').style.display='none';camYaw=Math.PI;camera.fov=camera.aspect<1?80:62;lockPtr();
   toast('NEON BAY へようこそ',TOUCH?'近くのピンクの車に近づいて ⇄ で乗ろう':'近くのピンクの車に近づいて F で乗ろう');};
-window.__game={player,cars,peds,jobs,balls,say,hornParty,startJob,stage,startStage,get job(){return job},get heat(){return heat},set heat(v){heat=v},keys,toggleCar,setTime:t=>{timeOfDay=t;envTimer=0;},setRain:v=>{raining=v;wetness=v?1:0;},setQ:v=>{qi=v;applyQuality();autoQ=-1;},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles})};
+window.__game={player,cars,peds,jobs,balls,say,hornParty,startJob,stage,startStage,save,nextHat,unlock,hatInfo:()=>hatMesh&&{p:!!hatMesh.parent,w:hatMesh.getWorldPosition(new THREE.Vector3()),hd:playerMesh.userData.head.getWorldPosition(new THREE.Vector3()),s:hatMesh.getWorldScale(new THREE.Vector3()),vis:hatMesh.visible,n:hatMesh.children.length},get money(){return money},set money(v){money=v},get job(){return job},get heat(){return heat},set heat(v){heat=v},keys,toggleCar,setTime:t=>{timeOfDay=t;envTimer=0;},setRain:v=>{raining=v;wetness=v?1:0;},setQ:v=>{qi=v;applyQuality();autoQ=-1;},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles})};
 </script>
 </body>
 </html>
