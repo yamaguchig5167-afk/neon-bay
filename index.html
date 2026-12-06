@@ -12,6 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="NEON BAY">
 <meta name="theme-color" content="#05060a">
 <style>
+  :root{--sat:env(safe-area-inset-top);--sar:env(safe-area-inset-right);--sab:env(safe-area-inset-bottom);--sal:env(safe-area-inset-left)}
+  body.forceLand{--sat:env(safe-area-inset-right);--sar:env(safe-area-inset-bottom);--sab:env(safe-area-inset-left);--sal:env(safe-area-inset-top)}
   #stage{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
   body.touch .note{display:none}
   #iosTip{display:none;margin:12px auto 0;max-width:520px;padding:10px 14px;border-radius:10px;background:rgba(62,232,255,.12);border:1px solid rgba(62,232,255,.45);font-size:13px;line-height:1.6;text-align:left}
@@ -69,16 +71,16 @@
   .tbtn.ready{border-color:#3dff8a;box-shadow:0 0 0 4px rgba(61,255,138,.35);animation:rd 1s ease-in-out infinite}
   @keyframes rd{50%{box-shadow:0 0 0 9px rgba(61,255,138,.12)}}
   body.touch.playing .tbtn{display:flex}
-  #bF{width:74px;height:74px;right:calc(118px + env(safe-area-inset-right));bottom:calc(28px + env(safe-area-inset-bottom))}
-  #bJ{width:92px;height:92px;right:calc(20px + env(safe-area-inset-right));bottom:calc(90px + env(safe-area-inset-bottom))}
-  #bH{width:56px;height:56px;right:calc(34px + env(safe-area-inset-right));bottom:calc(20px + env(safe-area-inset-bottom));font-size:11px}
-  #tmenu{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom));display:none;gap:6px}
+  #bF{width:74px;height:74px;right:calc(118px + var(--sar));bottom:calc(28px + var(--sab))}
+  #bJ{width:92px;height:92px;right:calc(20px + var(--sar));bottom:calc(90px + var(--sab))}
+  #bH{width:56px;height:56px;right:calc(34px + var(--sar));bottom:calc(20px + var(--sab));font-size:11px}
+  #tmenu{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(8px + var(--sab));display:none;gap:6px}
   body.touch.playing #tmenu{display:flex}
   #tmenu span{padding:6px 11px;border-radius:999px;background:rgba(12,14,22,.5);border:1px solid rgba(255,255,255,.25);font-size:12px;font-weight:700}
   #stickBase,#stickKnob{position:fixed;z-index:7;border-radius:50%;pointer-events:none;display:none;transform:translate(-50%,-50%)}
   #stickBase{width:128px;height:128px;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.3)}
   #stickKnob{width:58px;height:58px;background:rgba(255,255,255,.55);box-shadow:0 2px 10px rgba(0,0,0,.4)}
-  #stickHint{position:fixed;z-index:6;left:calc(40px + env(safe-area-inset-left));bottom:calc(40px + env(safe-area-inset-bottom));width:110px;height:110px;border-radius:50%;
+  #stickHint{position:fixed;z-index:6;left:calc(40px + var(--sal));bottom:calc(40px + var(--sab));width:110px;height:110px;border-radius:50%;
     border:2px dashed rgba(255,255,255,.28);display:none;align-items:center;justify-content:center;font-size:12px;opacity:.8;pointer-events:none;text-align:center}
   body.touch.playing #stickHint{display:flex}
   body.touch.playing.sticking #stickHint{display:none}
@@ -88,11 +90,11 @@
   #rotate i{font-style:normal;font-size:54px;display:inline-block;animation:rot 2s ease-in-out infinite}
   @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
   @media (max-height:520px),(max-width:600px){
-    #mini{width:118px;height:118px;left:calc(14px + env(safe-area-inset-left));top:12px;bottom:auto}
-    #topright{right:calc(16px + env(safe-area-inset-right));top:10px}#money{font-size:24px}#stars{font-size:18px;letter-spacing:2px}#clock{font-size:12px}
+    #mini{width:118px;height:118px;left:calc(14px + var(--sal));top:12px;bottom:auto}
+    #topright{right:calc(16px + var(--sar));top:10px}#money{font-size:24px}#stars{font-size:18px;letter-spacing:2px}#clock{font-size:12px}
     #mission{top:10px;font-size:13px;padding:6px 14px;max-width:46%;white-space:normal}
     #toast .big{font-size:30px}#toast .sub{font-size:14px}#toast{top:26%}
-    #speedo{right:calc(214px + env(safe-area-inset-right));bottom:calc(52px + env(safe-area-inset-bottom))}#spd{font-size:34px}
+    #speedo{right:calc(214px + var(--sar));bottom:calc(52px + var(--sab))}#spd{font-size:34px}
     #hint{bottom:auto;top:62px;font-size:13px}
     #evade{top:84px;width:130px}
     #busted .big{font-size:56px}
@@ -100,6 +102,8 @@
     table{font-size:12px;margin-bottom:10px}td{padding:2px 8px}#iosTip{font-size:11px;padding:6px 10px;margin-top:8px}button{font-size:16px;padding:11px 36px}
   }
 
+  #bootErr{position:fixed;inset:0;z-index:40;display:none;align-items:center;justify-content:center;flex-direction:column;gap:14px;background:#05060a;text-align:center;padding:24px;font-size:15px;line-height:1.7}
+  #bootErr button{font-size:16px;padding:10px 32px}
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
@@ -108,6 +112,7 @@
 <body class="title">
 <div id="stage">
 <div id="loading">LOADING…</div>
+<div id="bootErr"><p></p><button type="button">もう一度読み込む</button></div>
 <canvas id="mini" class="hud" width="220" height="220"></canvas>
 <div id="topright" class="hud"><div id="money">$500</div><div id="stars"></div><div id="clock"></div></div>
 <div id="evade" class="hud"><div>警察をまけ！</div><div class="bar"><i></i></div></div>
@@ -155,7 +160,20 @@
     if(rot){st.style.width=H+'px';st.style.height=W+'px';st.style.transform='translate('+W+'px,0) rotate(90deg)';}
     else{st.style.width=W+'px';st.style.height=H+'px';st.style.transform='none';}
     window.__SW=rot?H:W;window.__SH=rot?W:H;window.__ROT=rot;}
-  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(()=>{fit();dispatchEvent(new Event('resize'));},250));})();
+  fit();let pend=false;
+  const schedule=()=>{if(pend)return;pend=true;requestAnimationFrame(()=>{pend=false;const pw=__SW,ph=__SH,pr=__ROT;fit();
+    if(pw!==__SW||ph!==__SH||pr!==__ROT)dispatchEvent(new CustomEvent('stageresize',{detail:{flip:pr!==__ROT||(pw>ph)!==(__SW>__SH)}}));});};
+  addEventListener('resize',schedule);addEventListener('orientationchange',()=>{schedule();setTimeout(schedule,350);});
+  visualViewport&&visualViewport.addEventListener('resize',schedule);
+  document.addEventListener('fullscreenchange',()=>{schedule();setTimeout(schedule,350);});document.addEventListener('webkitfullscreenchange',schedule);
+  // boot failure: show a reason instead of a frozen LOADING screen
+  const fail=msg=>{if(window.__booted)return;const b=document.getElementById('bootErr');if(!b)return;b.querySelector('p').textContent=msg;b.style.display='flex';const l=document.getElementById('loading');if(l)l.remove();};
+  window.__bootFail=fail;
+  document.addEventListener('error',e=>{const t=e.target;if(t&&t.tagName==='SCRIPT')fail('ゲームの部品を読み込めませんでした。通信状態を確認して、もう一度お試しください。');},true);
+  document.getElementById('bootErr').querySelector('button').addEventListener('click',()=>location.reload());
+  addEventListener('error',e=>{if(!window.__booted)fail(/WebGL|context/i.test(String(e.message))?'この端末・ブラウザでは 3D 表示（WebGL）が使えないため起動できませんでした。':'読み込み中にエラーが起きました。通信状態を確認して、もう一度お試しください。');});
+  addEventListener('unhandledrejection',()=>{if(!window.__booted)fail('読み込み中にエラーが起きました。通信状態を確認して、もう一度お試しください。');});
+  setTimeout(()=>{if(!window.__booted)fail('読み込みに時間がかかっています。通信状態を確認して、もう一度お試しください。');},45000);})();
 </script>
 <script type="module">
 import * as THREE from 'three';
@@ -190,7 +208,7 @@ const CELL=80, ROAD=20, HALF=ROAD/2, N=5, LANE=4.5;
 const EDGE=N*CELL+14;
 
 // ================= renderer / scene =================
-const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
+let renderer;try{renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});}catch(e){window.__bootFail?.('この端末・ブラウザでは 3D 表示（WebGL）が使えないため起動できませんでした。');throw e;}
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
 renderer.setSize(__SW,__SH);
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -293,7 +311,7 @@ const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},time:{value:0},grain
 composer.addPass(grade);
 const smaa=new SMAAPass(__SW*renderer.getPixelRatio(),__SH*renderer.getPixelRatio());composer.addPass(smaa);
 function onResize(){camera.aspect=__SW/__SH;camera.updateProjectionMatrix();renderer.setSize(__SW,__SH);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(__SW,__SH);}
-addEventListener('resize',onResize);
+addEventListener('stageresize',e=>{onResize();if(e.detail&&e.detail.flip)releaseInput();});
 
 // ================= sky / clouds / env =================
 const sky=new Sky();sky.scale.setScalar(3000);scene.add(sky);
@@ -920,9 +938,9 @@ const navArrow=new THREE.Mesh(new THREE.ConeGeometry(0.55,1.6,10).rotateX(Math.P
 let heat=0,evadeT=0,bustT=0,heatCD=0,money=500,bustedT=0;
 function addHeat(n,force=false){if(heatCD>0&&!force)return;const old=heat;heat=Math.min(5,Math.max(heat,0)+n);heatCD=2.5;evadeT=-8;if(heat>old){$('stars').classList.add('flash');setTimeout(()=>$('stars').classList.remove('flash'),1500);}}
 function policeCars(){return cars.filter(c=>c.mode==='police');}
-function spawnPolice(){for(let k=0;k<200;k++){const gx=MRI(-N,N),gz=MRI(-N,N),x=gx*CELL,z=gz*CELL,d=Math.hypot(x-player.x,z-player.z);if(d<150||d>260)continue;
+function spawnPolice(){const P=playerPos();for(let k=0;k<200;k++){const gx=MRI(-N,N),gz=MRI(-N,N),x=gx*CELL,z=gz*CELL,d=Math.hypot(x-P.x,z-P.z);if(d<150||d>260)continue;
     if(cars.some(c=>Math.hypot(c.x-x,c.z-z)<8))continue;
-    const c=new Car('police','#f4f4f4');c.x=x;c.z=z;c.h=Math.atan2(player.x-x,player.z-z);c.mode='police';c.ai={node:null,prev:null,stuck:0,rev:0};cars.push(c);return;}}
+    const c=new Car('police','#f4f4f4');c.x=x;c.z=z;c.h=Math.atan2(P.x-x,P.z-z);c.mode='police';c.ai={node:null,prev:null,stuck:0,rev:0};cars.push(c);return;}}
 function removeCar(c){scene.remove(c.m.g);c.m.paint.dispose();cars.splice(cars.indexOf(c),1);}
 function playerPos(){return player.mode==='car'?player.car:player;}
 function policeAI(c,dt){
@@ -980,7 +998,8 @@ const keys={};let state='title',mouseT=-10,camYaw=0,camPitch=0.22,camFar=false;
 function lockPtr(){if(TOUCH)return;try{const r=renderer.domElement.requestPointerLock?.();r?.catch?.(()=>{});}catch(e){}}
 addEventListener('keydown',e=>{if(['Space','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code))e.preventDefault();if(!keys[e.code])onPress(e.code);keys[e.code]=true;});
 addEventListener('keyup',e=>{keys[e.code]=false;});
-addEventListener('blur',()=>{for(const k in keys)keys[k]=false;});
+function releaseInput(){for(const k in keys)keys[k]=false;if(typeof stick!=='undefined'){stick.id=null;stick.on=false;stick.x=stick.y=0;lookId=null;$('stickBase').style.display=$('stickKnob').style.display='none';document.body.classList.remove('sticking');}for(const b of document.querySelectorAll('.down'))b.classList.remove('down');}
+addEventListener('blur',releaseInput);addEventListener('pagehide',releaseInput);document.addEventListener('visibilitychange',()=>{if(document.hidden)releaseInput();});
 renderer.domElement.addEventListener('click',()=>{if(state==='play'&&!document.pointerLockElement)lockPtr();});
 // ---- touch controls: left half = analog stick, right half = look, buttons = keys ----
 const stick={x:0,y:0,on:false,id:null,ox:0,oy:0};let lookId=null,lookX=0,lookY=0;
@@ -995,7 +1014,7 @@ const stick={x:0,y:0,on:false,id:null,ox:0,oy:0};let lookId=null,lookX=0,lookY=0
   T.addEventListener('pointermove',e=>{const [ex,ey]=toStage(e);if(e.pointerId===stick.id)setStick(ex,ey);
     else if(e.pointerId===lookId){camYaw-=(ex-lookX)*0.0062;camPitch=clamp(camPitch+(ey-lookY)*0.0048,-0.15,1.2);lookX=ex;lookY=ey;mouseT=clock;}});
   const end=e=>{if(e.pointerId===stick.id){stick.id=null;stick.on=false;stick.x=stick.y=0;base.style.display=knob.style.display='none';document.body.classList.remove('sticking');}if(e.pointerId===lookId)lookId=null;};
-  T.addEventListener('pointerup',end);T.addEventListener('pointercancel',end);
+  T.addEventListener('pointerup',end);T.addEventListener('pointercancel',end);T.addEventListener('lostpointercapture',end);
   for(const b of document.querySelectorAll('[data-k]')){const k=b.dataset.k;
     b.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();try{b.setPointerCapture(e.pointerId);}catch(_){}b.classList.add('down');if(!keys[k])onPress(k);keys[k]=true;});
     const up=e=>{b.classList.remove('down');keys[k]=false;};b.addEventListener('pointerup',up);b.addEventListener('pointercancel',up);b.addEventListener('lostpointercapture',up);}
@@ -1180,11 +1199,12 @@ function update(dt){
     if(toastT>0){toastT-=dt;if(toastT<=0)$('toast').style.opacity=0;}
     drawMini(clock);
     // auto quality: after 3s of play, measure 4s; step down if slow
-    if(autoQ>=0){autoQ+=dt;if(autoQ>3){fpsAcc+=dt;fpsN++;if(fpsAcc>4){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;autoQ=0;if(fps<28&&qi>0){qi--;applyQuality();toast('画質を自動調整：'+QNAME[qi],TOUCH?'画面下の「画質」で変更できます':'Q キーで変更できます');}else autoQ=-1;}}}}}
-function frame(now){const dt=Math.min(0.05,(now-last)/1000);last=now;update(dt);composer.render();requestAnimationFrame(frame);}
+    if(autoQ>=0&&state==='play'&&rawDt<0.5){autoQ+=rawDt;if(autoQ>3){fpsAcc+=rawDt;fpsN++;if(fpsAcc>4){const fps=fpsN/fpsAcc;fpsAcc=0;fpsN=0;if(fps<26&&qi>0){autoQ=0;qi--;applyQuality();toast('画質を自動調整：'+QNAME[qi],TOUCH?'画面下の「画質」で変更できます':'Q キーで変更できます');}}}}}}
+let rawDt=0;
+function frame(now){rawDt=(now-last)/1000;const dt=Math.min(0.05,rawDt);last=now;update(dt);composer.render();requestAnimationFrame(frame);}
 scene.traverse(o=>{const m=o.material;if(m&&m.isMeshStandardMaterial&&!m.isMeshPhysicalMaterial&&!(m in facadeMats))m.envMapIntensity=0.4;});
 applyQuality();updateEnvMap();
-$('loading').remove();
+window.__booted=true;$('loading').remove();
 requestAnimationFrame(frame);
 $('start').onclick=()=>{sfx.init();timeOfDay=16.6;envTimer=0;state='play';document.body.classList.remove('title');document.body.classList.add('playing');if(TOUCH&&!STANDALONE){try{const de=document.documentElement;(de.requestFullscreen?de.requestFullscreen({navigationUI:'hide'}):de.webkitRequestFullscreen?.())?.then?.(()=>screen.orientation?.lock?.('landscape')?.catch?.(()=>{}))?.catch?.(()=>{});}catch(e){}}$('overlay').style.display='none';camYaw=Math.PI;camera.fov=camera.aspect<1?80:62;lockPtr();
   toast('NEON BAY へようこそ',TOUCH?'近くのピンクの車に近づいて ⇄ で乗ろう':'近くのピンクの車に近づいて F で乗ろう');};
