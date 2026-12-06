@@ -4,7 +4,17 @@
 <meta charset="utf-8">
 <title>NEON BAY｜オリジナル・オープンワールド</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="NEON BAY">
+<meta name="theme-color" content="#05060a">
 <style>
+  #iosTip{display:none;margin:12px auto 0;max-width:520px;padding:10px 14px;border-radius:10px;background:rgba(62,232,255,.12);border:1px solid rgba(62,232,255,.45);font-size:13px;line-height:1.6;text-align:left}
+  #iosTip b{color:#3ee8ff}
+  body.iosweb #iosTip{display:block}
   *{box-sizing:border-box}
   html,body{margin:0;height:100%;overflow:hidden;background:#05060a;font-family:"Segoe UI","Hiragino Sans","Yu Gothic UI",sans-serif;color:#fff;user-select:none}
   canvas{display:block}
@@ -75,8 +85,7 @@
   #rotate{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;flex-direction:column;background:#05060a;font-size:18px;text-align:center;gap:14px}
   #rotate i{font-style:normal;font-size:54px;display:inline-block;animation:rot 2s ease-in-out infinite}
   @keyframes rot{0%,30%{transform:rotate(0)}60%,100%{transform:rotate(-90deg)}}
-  @media (orientation:portrait){body.touch #rotate{display:flex}}
-  @media (max-height:520px){
+  @media (max-height:520px),(max-width:600px){
     #mini{width:118px;height:118px;left:calc(14px + env(safe-area-inset-left));top:12px;bottom:auto}
     #topright{right:calc(16px + env(safe-area-inset-right));top:10px}#money{font-size:24px}#stars{font-size:18px;letter-spacing:2px}#clock{font-size:12px}
     #mission{top:10px;font-size:13px;padding:6px 14px;max-width:46vw;white-space:normal}
@@ -87,6 +96,15 @@
     #busted .big{font-size:56px}
     #overlay{align-items:flex-start;overflow:auto;touch-action:pan-y}.panel{padding:18px 0}.logo{font-size:min(64px,12vw)}.tag{margin:6px 0 12px;font-size:13px}
     table{font-size:12px;margin-bottom:14px}td{padding:3px 8px}button{font-size:16px;padding:11px 36px}
+  }
+  @media (orientation:portrait) and (max-width:600px){
+    #speedo{right:auto;left:50%;transform:translateX(-50%);bottom:auto;top:96px;text-align:center}
+    #tmenu{left:calc(10px + env(safe-area-inset-left));top:140px;bottom:auto;transform:none;flex-direction:column;align-items:flex-start}
+    #hint{top:64px}
+    #mission{left:auto;right:calc(12px + env(safe-area-inset-right));transform:none;top:96px;max-width:52vw;font-size:12px}
+    #topright{top:10px}
+    #toast{top:34%;width:92vw}#toast .big{font-size:26px}
+    .panel{padding:28px 0}
   }
 </style>
 <script type="importmap">
@@ -109,7 +127,6 @@
 <div id="bJ" class="tbtn" data-k="Space"><b>⤒</b>ジャンプ<br>ブレーキ</div>
 <div id="bH" class="tbtn" data-k="KeyH"><b>♪</b></div>
 <div id="tmenu"><span data-k="KeyC">カメラ</span><span data-k="KeyT">時間</span><span data-k="KeyR">雨</span><span data-k="KeyQ">画質</span></div>
-<div id="rotate"><i>📱</i>スマホを横向きにしてください</div>
 <div id="busted"><div class="big">確保</div><div class="sub">所持金の 10% を失った</div></div>
 <div id="overlay"><div class="panel">
   <div class="logo">NEON BAY</div>
@@ -130,7 +147,8 @@
     <tr><td>手配度 ★</td><td>警察の目から離れると下がる。止まると確保される</td></tr>
   </table>
   <button id="start">▶ プレイ開始</button>
-  <div class="note">PC はキーボード＋マウス、スマホは横向きのタッチ操作で遊べます。音が出ます。重いときは画質を下げてください（PC は Q キー、スマホは画面下の「画質」）。</div>
+  <div id="iosTip"><b>アドレスバーを消して全画面で遊ぶには</b><br>① 画面下の共有ボタン（□に↑）をタップ<br>② 「ホーム画面に追加」→「追加」<br>③ ホーム画面の <b>NEON BAY</b> アイコンから起動</div>
+  <div class="note">PC はキーボード＋マウス、スマホはタッチ操作で遊べます（縦でも横でも OK、横向きだと広く見えます）。音が出ます。重いときは画質を下げてください（PC は Q キー、スマホは画面下の「画質」）。</div>
 </div></div>
 
 <script type="module">
@@ -942,6 +960,10 @@ const sfx={ctx:null,
 // ================= quality =================
 const QNAME=['低','高','最高'];const TOUCH=/[?&]touch/.test(location.search)||matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&!matchMedia('(pointer:fine)').matches;let qi=TOUCH?1:2;
 if(TOUCH)document.body.classList.add('touch');
+const IOS=/iPhone|iPod/.test(navigator.userAgent)||/iPad/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const STANDALONE=navigator.standalone===true||matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+if(IOS&&!STANDALONE&&!document.documentElement.requestFullscreen&&!document.documentElement.webkitRequestFullscreen)document.body.classList.add('iosweb');
+if(/[?&]iostip/.test(location.search))document.body.classList.add('iosweb');
 function applyQuality(){gtao.enabled=qi===2;smaa.enabled=qi>=1;water.visible=qi>=1;oceanPlain.visible=qi===0;
   renderer.setPixelRatio(qi===2?Math.min(devicePixelRatio,1.5):qi===1?Math.min(devicePixelRatio,1.25):1);
   const ms=qi===0?1024:qi===1?2048:4096;if(sun.shadow.mapSize.x!==ms){sun.shadow.mapSize.set(ms,ms);if(sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;}}
@@ -1121,7 +1143,7 @@ function update(dt){
     else navArrow.visible=false;}
   for(const c of cars){const d=Math.abs(c.x-P.x)+Math.abs(c.z-P.z);c.m.g.visible=d<520;if(c.m.g.visible)c.sync(dt,clock);}
   // camera
-  if(state==='title'){const t=clock*0.035;camera.position.set(Math.sin(t)*260,48+Math.sin(t*1.7)*10,560);camTarget.set(Math.sin(t)*120,28,180);camera.lookAt(camTarget);camera.fov=55;camera.updateProjectionMatrix();}
+  if(state==='title'){const t=clock*0.035;camera.position.set(Math.sin(t)*260,48+Math.sin(t*1.7)*10,560);camTarget.set(Math.sin(t)*120,28,180);camera.lookAt(camTarget);camera.fov=camera.aspect<1?72:55;camera.updateProjectionMatrix();}
   else{
     const inCar=player.mode==='car',sp=inCar?player.car.speed:0;
     if(inCar){const c=player.car;if(clock-mouseT>1.3){const want=c.fwd()<-3?c.h+Math.PI:c.h;camYaw+=wrapA(want-camYaw)*Math.min(1,dt*(2+sp*0.05));camPitch=lerp(camPitch,0.18,Math.min(1,dt*1.5));}camTarget.set(c.x,c.y+1.6,c.z);}
@@ -1133,7 +1155,7 @@ function update(dt){
     camPos.y=Math.max(camPos.y,0.6);
     const shake=inCar?Math.min(sp,60)*0.0006:0;camPos.x+=(Math.random()-0.5)*shake;camPos.y+=(Math.random()-0.5)*shake;
     camera.position.copy(camPos);camera.lookAt(camTarget);
-    camera.fov=lerp(camera.fov,62+Math.min(sp,55)*0.3,Math.min(1,dt*3));camera.updateProjectionMatrix();}
+    camera.fov=lerp(camera.fov,(camera.aspect<1?80:62)+Math.min(sp,55)*0.3,Math.min(1,dt*3));camera.updateProjectionMatrix();}
   updateEnv(dt,state==='title'?camTarget:P);updateRain(clock);
   if(state==='play'){
     sfx.update(player.mode==='car',player.mode==='car'?player.car.speed:0,Math.min(...policeCars().map(c=>Math.hypot(c.x-P.x,c.z-P.z)),999),!!keys.KeyH,clock);
@@ -1156,7 +1178,7 @@ scene.traverse(o=>{const m=o.material;if(m&&m.isMeshStandardMaterial&&!m.isMeshP
 applyQuality();updateEnvMap();
 $('loading').remove();
 requestAnimationFrame(frame);
-$('start').onclick=()=>{sfx.init();timeOfDay=16.6;envTimer=0;state='play';document.body.classList.remove('title');document.body.classList.add('playing');if(TOUCH){try{document.documentElement.requestFullscreen?.({navigationUI:'hide'})?.catch?.(()=>{});}catch(e){}}$('overlay').style.display='none';camYaw=Math.PI;camera.fov=62;lockPtr();
+$('start').onclick=()=>{sfx.init();timeOfDay=16.6;envTimer=0;state='play';document.body.classList.remove('title');document.body.classList.add('playing');if(TOUCH&&!STANDALONE){try{const de=document.documentElement;(de.requestFullscreen?de.requestFullscreen({navigationUI:'hide'}):de.webkitRequestFullscreen?.())?.catch?.(()=>{});}catch(e){}}$('overlay').style.display='none';camYaw=Math.PI;camera.fov=camera.aspect<1?80:62;lockPtr();
   toast('NEON BAY へようこそ',TOUCH?'近くのピンクの車に近づいて ⇄ で乗ろう':'近くのピンクの車に近づいて F で乗ろう');};
 window.__game={player,cars,peds,jobs,get job(){return job},get heat(){return heat},set heat(v){heat=v},keys,toggleCar,setTime:t=>{timeOfDay=t;envTimer=0;},setRain:v=>{raining=v;wetness=v?1:0;},setQ:v=>{qi=v;applyQuality();autoQ=-1;}};
 </script>

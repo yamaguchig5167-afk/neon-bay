@@ -1,0 +1,16 @@
+{
+  "name": "NEON BAY",
+  "short_name": "NEON BAY",
+  "description": "ブラウザで遊べるオリジナル・オープンワールド",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#05060a",
+  "theme_color": "#05060a",
+  "lang": "ja",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
