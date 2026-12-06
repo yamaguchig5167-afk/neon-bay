@@ -12,6 +12,8 @@
 <meta name="apple-mobile-web-app-title" content="NEON BAY">
 <meta name="theme-color" content="#05060a">
 <style>
+  #stage{position:fixed;left:0;top:0;transform-origin:0 0;overflow:hidden}
+  body.touch .note{display:none}
   #iosTip{display:none;margin:12px auto 0;max-width:520px;padding:10px 14px;border-radius:10px;background:rgba(62,232,255,.12);border:1px solid rgba(62,232,255,.45);font-size:13px;line-height:1.6;text-align:left}
   #iosTip b{color:#3ee8ff}
   body.iosweb #iosTip{display:block}
@@ -43,7 +45,7 @@
   #evade i{display:block;height:100%;width:0;background:#4cc3ff}
   #help{right:26px;bottom:110px;font-size:12px;opacity:.55;text-align:right;line-height:1.6;text-shadow:0 1px 2px #000}
   #overlay{position:fixed;inset:0;z-index:10;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,rgba(5,6,12,.15),rgba(5,6,12,.8))}
-  .panel{width:min(620px,92vw);text-align:center}
+  .panel{width:min(620px,92%);text-align:center}
   .logo{font-size:min(108px,17vw);font-weight:900;font-style:italic;letter-spacing:-2px;line-height:.9;background:linear-gradient(90deg,#ff3fa4,#ffb86b 45%,#3ee8ff);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 6px 24px rgba(255,63,164,.35))}
   .tag{margin:10px 0 26px;font-size:16px;letter-spacing:6px;opacity:.85}
   table{margin:0 auto 26px;border-collapse:collapse;font-size:14px;text-align:left}
@@ -88,30 +90,23 @@
   @media (max-height:520px),(max-width:600px){
     #mini{width:118px;height:118px;left:calc(14px + env(safe-area-inset-left));top:12px;bottom:auto}
     #topright{right:calc(16px + env(safe-area-inset-right));top:10px}#money{font-size:24px}#stars{font-size:18px;letter-spacing:2px}#clock{font-size:12px}
-    #mission{top:10px;font-size:13px;padding:6px 14px;max-width:46vw;white-space:normal}
+    #mission{top:10px;font-size:13px;padding:6px 14px;max-width:46%;white-space:normal}
     #toast .big{font-size:30px}#toast .sub{font-size:14px}#toast{top:26%}
     #speedo{right:calc(214px + env(safe-area-inset-right));bottom:calc(52px + env(safe-area-inset-bottom))}#spd{font-size:34px}
     #hint{bottom:auto;top:62px;font-size:13px}
     #evade{top:84px;width:130px}
     #busted .big{font-size:56px}
     #overlay{align-items:flex-start;overflow:auto;touch-action:pan-y}.panel{padding:18px 0}.logo{font-size:min(64px,12vw)}.tag{margin:6px 0 12px;font-size:13px}
-    table{font-size:12px;margin-bottom:14px}td{padding:3px 8px}button{font-size:16px;padding:11px 36px}
+    table{font-size:12px;margin-bottom:10px}td{padding:2px 8px}#iosTip{font-size:11px;padding:6px 10px;margin-top:8px}button{font-size:16px;padding:11px 36px}
   }
-  @media (orientation:portrait) and (max-width:600px){
-    #speedo{right:auto;left:50%;transform:translateX(-50%);bottom:auto;top:96px;text-align:center}
-    #tmenu{left:calc(10px + env(safe-area-inset-left));top:140px;bottom:auto;transform:none;flex-direction:column;align-items:flex-start}
-    #hint{top:64px}
-    #mission{left:auto;right:calc(12px + env(safe-area-inset-right));transform:none;top:96px;max-width:52vw;font-size:12px}
-    #topright{top:10px}
-    #toast{top:34%;width:92vw}#toast .big{font-size:26px}
-    .panel{padding:28px 0}
-  }
+
 </style>
 <script type="importmap">
 {"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}
 </script>
 </head>
 <body class="title">
+<div id="stage">
 <div id="loading">LOADING…</div>
 <canvas id="mini" class="hud" width="220" height="220"></canvas>
 <div id="topright" class="hud"><div id="money">$500</div><div id="stars"></div><div id="clock"></div></div>
@@ -148,9 +143,20 @@
   </table>
   <button id="start">▶ プレイ開始</button>
   <div id="iosTip"><b>アドレスバーを消して全画面で遊ぶには</b><br>① 画面下の共有ボタン（□に↑）をタップ<br>② 「ホーム画面に追加」→「追加」<br>③ ホーム画面の <b>NEON BAY</b> アイコンから起動</div>
-  <div class="note">PC はキーボード＋マウス、スマホはタッチ操作で遊べます（縦でも横でも OK、横向きだと広く見えます）。音が出ます。重いときは画質を下げてください（PC は Q キー、スマホは画面下の「画質」）。</div>
+  <div class="note">PC はキーボード＋マウス、スマホは横画面のタッチ操作で遊べます。音が出ます。重いときは画質を下げてください（PC は Q キー、スマホは画面下の「画質」）。</div>
 </div></div>
 
+</div>
+<script>
+// Touch devices always play in landscape: if the phone is held upright (or rotation is locked),
+// the whole game stage is turned 90 degrees.
+(function(){const T=/[?&]touch/.test(location.search)||matchMedia('(pointer:coarse)').matches||navigator.maxTouchPoints>0&&!matchMedia('(pointer:fine)').matches;
+  function fit(){const W=innerWidth,H=innerHeight,rot=T&&H>W,st=document.getElementById('stage');document.body.classList.toggle('forceLand',rot);
+    if(rot){st.style.width=H+'px';st.style.height=W+'px';st.style.transform='translate('+W+'px,0) rotate(90deg)';}
+    else{st.style.width=W+'px';st.style.height=H+'px';st.style.transform='none';}
+    window.__SW=rot?H:W;window.__SH=rot?W:H;window.__ROT=rot;}
+  fit();addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(()=>{fit();dispatchEvent(new Event('resize'));},250));})();
+</script>
 <script type="module">
 import * as THREE from 'three';
 import { Sky } from 'three/addons/objects/Sky.js';
@@ -186,14 +192,14 @@ const EDGE=N*CELL+14;
 // ================= renderer / scene =================
 const renderer=new THREE.WebGLRenderer({antialias:false,powerPreference:'high-performance'});
 renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
-renderer.setSize(innerWidth,innerHeight);
+renderer.setSize(__SW,__SH);
 renderer.shadowMap.enabled=true; renderer.shadowMap.type=THREE.PCFSoftShadowMap;
 renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=0.55;
-document.body.prepend(renderer.domElement);
+document.getElementById('stage').prepend(renderer.domElement);
 const MAXANI=renderer.capabilities.getMaxAnisotropy();
 const scene=new THREE.Scene();
 scene.fog=new THREE.Fog(0x88aacc,80,620);
-const camera=new THREE.PerspectiveCamera(62,innerWidth/innerHeight,0.1,4000);
+const camera=new THREE.PerspectiveCamera(62,__SW/__SH,0.1,4000);
 
 // ================= procedural textures =================
 function cv(n,m=n){const c=document.createElement('canvas');c.width=n;c.height=m;return c;}
@@ -271,11 +277,11 @@ function facade(style){
 // ================= post processing =================
 const composer=new EffectComposer(renderer);
 composer.addPass(new RenderPass(scene,camera));
-const gtao=new GTAOPass(scene,camera,innerWidth,innerHeight);
+const gtao=new GTAOPass(scene,camera,__SW,__SH);
 gtao.updateGtaoMaterial({radius:1.6,distanceExponent:1.5,thickness:1.5,scale:1.2,samples:16});
 gtao.updatePdMaterial({lumaPhi:10,depthPhi:2,normalPhi:3,radius:6,rings:2,samples:16});
 gtao.blendIntensity=0.9;composer.addPass(gtao);
-const bloom=new UnrealBloomPass(new THREE.Vector2(innerWidth,innerHeight),0.5,0.5,0.95);composer.addPass(bloom);
+const bloom=new UnrealBloomPass(new THREE.Vector2(__SW,__SH),0.5,0.5,0.95);composer.addPass(bloom);
 composer.addPass(new OutputPass());
 const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},time:{value:0},grain:{value:0.035},vig:{value:0.55},sat:{value:1.08},contrast:{value:1.1},ca:{value:0.0015},lift:{value:new THREE.Vector3()},gain:{value:new THREE.Vector3(1,1,1)}},
   vertexShader:`varying vec2 vUv;void main(){vUv=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
@@ -285,8 +291,8 @@ const grade=new ShaderPass({uniforms:{tDiffuse:{value:null},time:{value:0},grain
   c*=1.-vig*r*1.2;float nz=fract(sin(dot(vUv*vec2(12.9898,78.233)+time,vec2(1.,1.7)))*43758.5453)-.5;c+=nz*grain*(1.2-l);
   gl_FragColor=vec4(clamp(c,0.,1.),1.);}`});
 composer.addPass(grade);
-const smaa=new SMAAPass(innerWidth*renderer.getPixelRatio(),innerHeight*renderer.getPixelRatio());composer.addPass(smaa);
-function onResize(){camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();renderer.setSize(innerWidth,innerHeight);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(innerWidth,innerHeight);}
+const smaa=new SMAAPass(__SW*renderer.getPixelRatio(),__SH*renderer.getPixelRatio());composer.addPass(smaa);
+function onResize(){camera.aspect=__SW/__SH;camera.updateProjectionMatrix();renderer.setSize(__SW,__SH);composer.setPixelRatio(renderer.getPixelRatio());composer.setSize(__SW,__SH);}
 addEventListener('resize',onResize);
 
 // ================= sky / clouds / env =================
@@ -979,13 +985,15 @@ renderer.domElement.addEventListener('click',()=>{if(state==='play'&&!document.p
 // ---- touch controls: left half = analog stick, right half = look, buttons = keys ----
 const stick={x:0,y:0,on:false,id:null,ox:0,oy:0};let lookId=null,lookX=0,lookY=0;
 {const T=$('touch'),base=$('stickBase'),knob=$('stickKnob'),R=56;
+  const toStage=e=>__ROT?[e.clientY,innerWidth-e.clientX]:[e.clientX,e.clientY];
   const setStick=(cx,cy)=>{let dx=cx-stick.ox,dy=cy-stick.oy;const l=Math.hypot(dx,dy);if(l>R){dx*=R/l;dy*=R/l;}stick.x=dx/R;stick.y=dy/R;knob.style.left=stick.ox+dx+'px';knob.style.top=stick.oy+dy+'px';};
   T.addEventListener('pointerdown',e=>{e.preventDefault();try{T.setPointerCapture(e.pointerId);}catch(_){}
-    if(e.clientX<innerWidth*0.45&&stick.id===null){stick.id=e.pointerId;stick.on=true;stick.ox=e.clientX;stick.oy=e.clientY;
-      base.style.left=knob.style.left=e.clientX+'px';base.style.top=knob.style.top=e.clientY+'px';base.style.display=knob.style.display='block';document.body.classList.add('sticking');setStick(e.clientX,e.clientY);}
-    else if(lookId===null){lookId=e.pointerId;lookX=e.clientX;lookY=e.clientY;}});
-  T.addEventListener('pointermove',e=>{if(e.pointerId===stick.id)setStick(e.clientX,e.clientY);
-    else if(e.pointerId===lookId){camYaw-=(e.clientX-lookX)*0.0062;camPitch=clamp(camPitch+(e.clientY-lookY)*0.0048,-0.15,1.2);lookX=e.clientX;lookY=e.clientY;mouseT=clock;}});
+    const [ex,ey]=toStage(e);
+    if(ex<__SW*0.45&&stick.id===null){stick.id=e.pointerId;stick.on=true;stick.ox=ex;stick.oy=ey;
+      base.style.left=knob.style.left=ex+'px';base.style.top=knob.style.top=ey+'px';base.style.display=knob.style.display='block';document.body.classList.add('sticking');setStick(ex,ey);}
+    else if(lookId===null){lookId=e.pointerId;lookX=ex;lookY=ey;}});
+  T.addEventListener('pointermove',e=>{const [ex,ey]=toStage(e);if(e.pointerId===stick.id)setStick(ex,ey);
+    else if(e.pointerId===lookId){camYaw-=(ex-lookX)*0.0062;camPitch=clamp(camPitch+(ey-lookY)*0.0048,-0.15,1.2);lookX=ex;lookY=ey;mouseT=clock;}});
   const end=e=>{if(e.pointerId===stick.id){stick.id=null;stick.on=false;stick.x=stick.y=0;base.style.display=knob.style.display='none';document.body.classList.remove('sticking');}if(e.pointerId===lookId)lookId=null;};
   T.addEventListener('pointerup',end);T.addEventListener('pointercancel',end);
   for(const b of document.querySelectorAll('[data-k]')){const k=b.dataset.k;
@@ -1178,7 +1186,7 @@ scene.traverse(o=>{const m=o.material;if(m&&m.isMeshStandardMaterial&&!m.isMeshP
 applyQuality();updateEnvMap();
 $('loading').remove();
 requestAnimationFrame(frame);
-$('start').onclick=()=>{sfx.init();timeOfDay=16.6;envTimer=0;state='play';document.body.classList.remove('title');document.body.classList.add('playing');if(TOUCH&&!STANDALONE){try{const de=document.documentElement;(de.requestFullscreen?de.requestFullscreen({navigationUI:'hide'}):de.webkitRequestFullscreen?.())?.catch?.(()=>{});}catch(e){}}$('overlay').style.display='none';camYaw=Math.PI;camera.fov=camera.aspect<1?80:62;lockPtr();
+$('start').onclick=()=>{sfx.init();timeOfDay=16.6;envTimer=0;state='play';document.body.classList.remove('title');document.body.classList.add('playing');if(TOUCH&&!STANDALONE){try{const de=document.documentElement;(de.requestFullscreen?de.requestFullscreen({navigationUI:'hide'}):de.webkitRequestFullscreen?.())?.then?.(()=>screen.orientation?.lock?.('landscape')?.catch?.(()=>{}))?.catch?.(()=>{});}catch(e){}}$('overlay').style.display='none';camYaw=Math.PI;camera.fov=camera.aspect<1?80:62;lockPtr();
   toast('NEON BAY へようこそ',TOUCH?'近くのピンクの車に近づいて ⇄ で乗ろう':'近くのピンクの車に近づいて F で乗ろう');};
 window.__game={player,cars,peds,jobs,get job(){return job},get heat(){return heat},set heat(v){heat=v},keys,toggleCar,setTime:t=>{timeOfDay=t;envTimer=0;},setRain:v=>{raining=v;wetness=v?1:0;},setQ:v=>{qi=v;applyQuality();autoQ=-1;}};
 </script>
