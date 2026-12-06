@@ -78,6 +78,7 @@
   body.touch.playing .tbtn{display:flex}
   #bF{width:74px;height:74px;right:calc(118px + var(--sar));bottom:calc(28px + var(--sab))}
   #bJ{width:92px;height:92px;right:calc(20px + var(--sar));bottom:calc(90px + var(--sab))}
+  #bD{width:60px;height:60px;right:calc(128px + var(--sar));bottom:calc(116px + var(--sab));font-size:11px}
   #bH{width:56px;height:56px;right:calc(34px + var(--sar));bottom:calc(20px + var(--sab));font-size:11px}
   #tmenu{position:fixed;z-index:7;left:50%;transform:translateX(-50%);bottom:calc(8px + var(--sab));display:none;gap:6px}
   body.touch.playing #tmenu{display:flex}
@@ -125,12 +126,13 @@
 <div id="toast" class="hud"><div class="big"></div><div class="sub"></div></div>
 <div id="speedo" class="hud"><span id="spd">0</span><small>km/h</small></div>
 <div id="hint" class="hud"></div>
-<div id="help" class="hud">WASD 移動 ／ F 乗降 ／ Space ハンドブレーキ・ジャンプ<br>H クラクション（みんな踊る） ／ T 時間 ／ R 雨 ／ C カメラ ／ Q 画質：<span id="qlabel">最高</span></div>
+<div id="help" class="hud">WASD 移動 ／ F 乗降 ／ Space ハンドブレーキ・ジャンプ<br>H クラクション（みんな踊る） ／ G ステージ（K-POP風ダンス） ／ T 時間 ／ R 雨 ／ C カメラ ／ Q 画質：<span id="qlabel">最高</span></div>
 <div id="touch"></div>
 <div id="stickHint">左側を<br>ドラッグで移動</div><div id="stickBase"></div><div id="stickKnob"></div>
 <div id="bF" class="tbtn" data-k="KeyF"><b>⇄</b>乗る<br>降りる</div>
 <div id="bJ" class="tbtn" data-k="Space"><b>⤒</b>ジャンプ<br>ブレーキ</div>
 <div id="bH" class="tbtn" data-k="KeyH"><b>♪</b></div>
+<div id="bD" class="tbtn" data-k="KeyG"><b>💃</b>ステージ</div>
 <div id="tmenu"><span data-k="KeyC">カメラ</span><span data-k="KeyT">時間</span><span data-k="KeyR">雨</span><span data-k="KeyQ">画質</span></div>
 <div id="busted"><div class="big">つかまった！</div><div class="sub">反省ダンス中…　罰金として所持金の 10% を払った</div></div>
 <div id="bubbles"></div>
@@ -141,6 +143,7 @@
     <tr class="tc"><td>左側をドラッグ</td><td>歩く ／ 運転（大きく倒すと走る）</td></tr>
     <tr class="tc"><td>右側をドラッグ</td><td>視点を回す</td></tr>
     <tr class="tc"><td>ボタン</td><td>乗る・降りる ／ ジャンプ・ブレーキ ／ ♪ クラクション（まわりのロボが踊る）</td></tr>
+    <tr class="tc"><td>💃 ステージ</td><td>近くのロボがバックダンサーになって、K-POP風のダンスを1曲踊る</td></tr>
     <tr class="tc"><td>画面下</td><td>カメラ ／ 時間 ／ 雨 ／ 画質</td></tr>
     <tr class="pc"><td>W A S D</td><td>歩く ／ 運転（矢印キーも可）</td></tr>
     <tr class="pc"><td>マウス</td><td>視点（画面クリックで固定・Escで解除）</td></tr>
@@ -148,6 +151,7 @@
     <tr class="pc"><td>Space</td><td>ジャンプ ／ ハンドブレーキ（ドリフト）</td></tr>
     <tr class="pc"><td>F</td><td>車に乗る・降りる（道を走る車にも「どうぞ」と乗せてもらえる）</td></tr>
     <tr class="pc"><td>H</td><td>クラクション。まわりのロボが踊りだして、おひねりをくれる</td></tr>
+    <tr class="pc"><td>G</td><td>ステージ。近くのロボがバックダンサーになって、K-POP風のダンスを1曲踊る</td></tr>
     <tr class="pc"><td>T ／ R</td><td>時間を進める ／ 雨を降らせる・止める</td></tr>
     <tr class="pc"><td>Q</td><td>画質の切り替え（最高・高・低）</td></tr>
     <tr><td>仕事</td><td>地図の<span style="color:#3dff8a">緑</span>＝配達 <span style="color:#ff8ad8">ピンク</span>＝プリン配達（ゆらすと崩れる） <span style="color:#33ccff">青</span>＝レース</td></tr>
@@ -670,7 +674,7 @@ function animAndroid(g,phase,spd,airborne,dt){
   u.hips.rotation.y=-s*0.12*mv;u.hips.rotation.z=c*0.04*mv*(1-r);
   u.spine.rotation.y=s*0.22*mv;u.spine.rotation.x=lerp(0.04,0.22,r)*mv+breathe;
   u.chest.rotation.x=breathe*0.5;u.head.rotation.y=-s*0.08*mv+Math.sin(u.t*0.4)*0.15*(1-mv);u.head.rotation.x=-u.spine.rotation.x*0.7;
-  u.chest.rotation.z*=0.8;u.head.rotation.z*=0.8;u.hips.rotation.x*=0.8;
+  u.chest.rotation.z*=0.8;u.head.rotation.z*=0.8;u.hips.rotation.x*=0.8;u.hips.position.x*=0.8;for(const L of [u.lL,u.lR])L.hp.rotation.z*=0.8;
   if(u.pulse)u.glow.color.setHSL(u.hue,1,0.55+Math.sin(u.t*3)*0.08);}
 // dance poses: 0 = arms up wave, 1 = robot dance, 2 = disco point
 function animDance(g,t,dt,style){const u=g.userData;u.t+=dt;u.run=0;u.air=0;const b=Math.sin(t*8),h=Math.abs(Math.sin(t*4));
@@ -749,15 +753,20 @@ class Ped{
   walk(dt){this.s+=this.speed*this.dir*dt;if(Math.random()<dt*0.03)this.dir*=-1;const[x,z,dx,dz]=ringPos(this.B,this.s);this.x=x;this.z=z;
     this.h+=wrapA(Math.atan2(dx*this.dir,dz*this.dir)-this.h)*Math.min(1,dt*8);this.y=groundH(x,z);this.phase+=this.speed*dt*2.05;if(this.near!==false)animAndroid(this.p,this.phase,this.speed,false,dt);}
   rejoin(){this.B=nearestBlock(this.x,this.z);this.s=ringProject(this.B,this.x,this.z);this.state='walk';this.p.rotation.set(0,this.h,0);this.p.userData.sh.visible=true;}
-  flee(fx,fz,t=5){if(this.state==='down')return;const dx=this.x-fx,dz=this.z-fz,d=Math.hypot(dx,dz)||1;this.state='flee';this.t=t;this.vx=dx/d*5.5;this.vz=dz/d*5.5;}
+  flee(fx,fz,t=5){if(this.state==='down'||this.state==='idol'||this.state==='fan')return;const dx=this.x-fx,dz=this.z-fz,d=Math.hypot(dx,dz)||1;this.state='flee';this.t=t;this.vx=dx/d*5.5;this.vz=dz/d*5.5;}
   knock(vx,vz,line=true){if(this.state==='down')return;this.state='down';this.t=4.2;this.vx=vx*0.7;this.vz=vz*0.7;this.vy=7+Math.hypot(vx,vz)*0.22;this.spin=MR(7,11);this.p.userData.sh.visible=false;this.bounces=0;this.dizzy=false;
     sfx.boing(1);if(line)say(this,mpick(LINES.hit),1.6);}
   pop(vx,vz){this.state='down';this.t=3.2;this.vx=vx;this.vz=vz;this.vy=9;this.spin=MR(9,13);this.p.userData.sh.visible=false;this.bounces=0;this.dizzy=false;}
-  dance(t,style){if(this.state==='down')return;this.state='dance';this.t=t;this.style=style??MRI(0,2);this.dt0=Math.random()*3;}
+  dance(t,style){if(this.state==='down'||this.state==='idol'||this.state==='fan')return;this.state='dance';this.t=t;this.style=style??MRI(0,2);this.dt0=Math.random()*3;}
   update(dt){
     if(this.state==='walk')this.walk(dt);
     else if(this.state==='flee'){this.x+=this.vx*dt;this.z+=this.vz*dt;if(resolveStatic(this,0.4)>0){const a=MR(-1.5,1.5),c=Math.cos(a),s=Math.sin(a);[this.vx,this.vz]=[this.vx*c-this.vz*s,this.vx*s+this.vz*c];}
       this.y=groundH(this.x,this.z);this.h=Math.atan2(this.vx,this.vz);this.phase+=dt*12;animAndroid(this.p,this.phase,7.5,false,dt);this.t-=dt;if(this.t<0)this.rejoin();}
+    else if(this.state==='idol'){const dx=this.tx-this.x,dz=this.tz-this.z,d=Math.hypot(dx,dz);this.y=groundH(this.x,this.z);
+      if(d>0.25){const sp=Math.min(6,d*3);this.x+=dx/d*sp*dt;this.z+=dz/d*sp*dt;this.h+=wrapA(Math.atan2(dx,dz)-this.h)*Math.min(1,dt*10);this.phase+=dt*sp*2;animAndroid(this.p,this.phase,sp,false,dt);}
+      else{this.h+=wrapA(this.h0-this.h)*Math.min(1,dt*8);const bt=stageBeat();if(bt>=0){const yaw=animIdol(this.p,bt,dt,this.mir);this.p.position.set(this.x,this.y,this.z);this.p.rotation.y=this.h+yaw;return;}else animAndroid(this.p,0,0,false,dt);}}
+    else if(this.state==='fan'){this.y=groundH(this.x,this.z);this.h+=wrapA(Math.atan2(player.x-this.x,player.z-this.z)-this.h)*Math.min(1,dt*6);this.t-=dt;
+      animDance(this.p,clock+this.s,dt,0);if(this.t<0)this.rejoin();}
     else if(this.state==='dance'){this.y=groundH(this.x,this.z);this.dt0+=dt;if(this.style===2)this.h+=dt*4;animDance(this.p,this.dt0,dt,this.style);this.t-=dt;
       if(this.t<0){this.rejoin();}}
     else{this.vy-=22*dt;this.x+=this.vx*dt;this.z+=this.vz*dt;this.y+=this.vy*dt;if(resolveStatic(this,0.4)>2)sfx.boing(0.6);const g=groundH(this.x,this.z);
@@ -1032,6 +1041,61 @@ function hornParty(){const P=playerPos();let n=0;
   if(player.mode==='foot'){player.danceT=3;player.danceS=MRI(0,2);}
   sfx.tune();
   if(n&&tipCD<=0){const tip=n*5;money+=tip;tipCD=6;hintMsg(`おひねり +$${tip}（${n}体が踊った）`);}}
+
+// ================= idol stage: original K-pop style routine (8 moves x 4 beats, 120 BPM) =================
+const IDOL_MOVES=['ステップ＆クラップ','頭の上でハート','指さしヒップ','ウェーブ','キック＆スイング','ほっぺに指','くるっとターン','決めポーズ'];
+function animIdol(g,beat,dt,mirror=1){const u=g.userData;u.t+=dt;u.run=0;u.air=0;
+  const m=Math.floor(beat/4)%8,p=beat%4,b=beat%1,bounce=Math.pow(Math.abs(Math.cos(Math.PI*beat)),2),k=Math.min(1,dt*16);
+  const R=(o,ax,v)=>{o.rotation[ax]+=(v-o.rotation[ax])*k;};
+  const side=Math.floor(beat)%2?1:-1;
+  let hx=0,hy=0.98-0.06*(1-bounce),hry=0,hrz=0,spx=0.03,spz=0,hdz=0,hdy=0,hdx=-0.05,yaw=0;
+  // legs: default bouncy stance
+  let lk=[0.18+0.22*(1-bounce),0.18+0.22*(1-bounce)],lh=[-0.12,-0.12],lz=[0,0];
+  // arms [shX, shZ(outward+), elX] for L, R
+  let aL=[-0.1,0.15,-0.3],aR=[-0.1,0.15,-0.3];
+  if(m===0){hx=side*0.07;hrz=-side*0.08;lz=[side<0?0.12:0,side>0?0.12:0];const c=Math.abs(Math.sin(Math.PI*beat*2));aL=[-1.25,-0.35+0.45*c,-0.7];aR=[-1.25,-0.35+0.45*c,-0.7];}
+  else if(m===1){hrz=Math.sin(Math.PI*beat)*0.1;hx=Math.sin(Math.PI*beat)*0.05;aL=[-2.75,-0.05,-1.35];aR=[-2.75,-0.05,-1.35];hdz=Math.sin(Math.PI*beat)*0.18;}
+  else if(m===2){const s2=p<2?1:-1;hx=s2*0.08*bounce;hrz=-s2*0.12;hry=s2*0.25;
+    const pt=[-2.35,0.65,-0.05],hip=[0.15,0.55,-1.9];if(s2>0){aR=pt;aL=hip;}else{aL=pt;aR=hip;}hdy=s2*0.35;hdz=s2*0.12;}
+  else if(m===3){const w=Math.sin(Math.PI*beat);spx=0.12+0.18*Math.sin(Math.PI*beat*2);hry=w*0.3;aL=[-2.5,0.4+w*0.45,-0.4];aR=[-2.5,0.4-w*0.45,-0.4];hdx=-0.15*Math.sin(Math.PI*beat*2);}
+  else if(m===4){const kk=Math.floor(beat)%2,kick=Math.sin(Math.PI*b);if(kk){lh[1]=-0.95*kick;lk[1]=0.25;}else{lh[0]=-0.95*kick;lk[0]=0.25;}
+    hy=0.98;aL=[kk?-1.1:0.5,0.25,-0.5];aR=[kk?0.5:-1.1,0.25,-0.5];hry=(kk?1:-1)*0.2;}
+  else if(m===5){aL=[-0.75,-0.05,-2.35];aR=[-0.75,-0.05,-2.35];hdz=(p<2?1:-1)*0.3;hrz=(p<2?-1:1)*0.08;hx=(p<2?-1:1)*0.05;spz=(p<2?1:-1)*0.06;}
+  else if(m===6){yaw=Math.PI*2*Math.min(1,p/3)*mirror;aL=[-1.57,1.35,-0.1];aR=[-1.57,1.35,-0.1];hy=0.98-0.03;}
+  else{if(p<1){aL=[-0.2,0.2,-0.3];aR=[-0.2,0.2,-0.3];}else{aR=[-2.9,0.35,0];aL=[0.1,0.5,-1.9];hrz=-0.1;hry=0.2;hdz=0.15;lz=[0.22,0];}bounce;}
+  if(mirror<0){hx=-hx;hrz=-hrz;hry=-hry;spz=-spz;hdz=-hdz;hdy=-hdy;[aL,aR]=[aR,aL];[lh,lk,lz]=[[lh[1],lh[0]],[lk[1],lk[0]],[lz[1],lz[0]]];}
+  u.hips.position.x+=(hx-u.hips.position.x)*k;u.hips.position.y+=(hy-u.hips.position.y)*k;R(u.hips,'y',hry);R(u.hips,'z',hrz);R(u.hips,'x',0);
+  R(u.spine,'x',spx);R(u.spine,'y',0);R(u.chest,'x',0);R(u.chest,'z',spz);R(u.head,'x',hdx);R(u.head,'y',hdy);R(u.head,'z',hdz);
+  const legs=[u.lL,u.lR];for(let i=0;i<2;i++){const L=legs[i];R(L.hp,'x',lh[i]-lk[i]*0.45);R(L.hp,'z',(i?1:-1)*lz[i]);R(L.kn,'x',lk[i]);R(L.an,'x',-lk[i]*0.5);}
+  const arm=(A,v,sd)=>{R(A.sh,'x',v[0]);R(A.sh,'z',sd*v[1]);R(A.el,'x',v[2]);R(A.wr,'x',0);for(let i=0;i<A.fingers.length;i++)R(A.fingers[i],'x',m===2||m===5||m===7?-0.05:-0.25);};
+  arm(u.aL,aL,-1);arm(u.aR,aR,1);
+  if(u.pulse)u.glow.color.setHSL((beat*0.125)%1,1,0.6);
+  return yaw;}
+const stage={on:false,start:0,len:32,dancers:[],fans:[],gain:null,cd:0,cheer:0};
+function stageBeat(){return sfx.ctx?(sfx.ctx.currentTime-stage.start)*2:(clock-stage.start)*2;}
+function startStage(){if(stage.on||player.mode!=='foot'||stage.cd>0)return;
+  stage.on=true;player.danceT=0;player.vx=player.vz=0;stage.cheer=0;
+  stage.start=sfx.ctx?sfx.ctx.currentTime+0.25:clock+0.25;stage.gain=sfx.song(stage.start);
+  const fx=Math.sin(player.h),fz=Math.cos(player.h),rx=-fz,rz=fx;
+  const slots=[[-1.8,-1.6],[1.8,-1.6],[-3.4,-3.2],[0,-3.2],[3.4,-3.2],[-5,-4.8],[5,-4.8]];
+  const near=peds.filter(p=>p.state==='walk'||p.state==='flee'||p.state==='dance').map(p=>({p,d:Math.hypot(p.x-player.x,p.z-player.z)})).filter(o=>o.d<30).sort((a,b)=>a.d-b.d);
+  stage.dancers=[];stage.fans=[];
+  near.forEach((o,i)=>{const p=o.p;if(i<slots.length){const [sx,sz]=slots[i];p.state='idol';p.tx=player.x+rx*sx+fx*sz;p.tz=player.z+rz*sx+fz*sz;p.mir=i%2?-1:1;p.h0=player.h;stage.dancers.push(p);}
+    else{p.state='fan';p.t=17;stage.fans.push(p);}});
+  toast('ステージ開始！',`バックダンサー ${stage.dancers.length} 体・観客 ${stage.fans.length} 体`);}
+function endStage(ok){if(!stage.on)return;stage.on=false;stage.cd=3;sfx.stopSong(stage.gain);stage.gain=null;
+  for(const p of stage.dancers)if(p.state==='idol'){p.rejoin();if(ok&&Math.random()<0.6)say(p,mpick(['たのしかった！','またやろう！','汗かいた（オイル）','センター最高！']),2.2);}
+  for(const p of stage.fans)if(p.state==='fan')p.rejoin();
+  if(ok){const n=stage.dancers.length+stage.fans.length,pay=40+n*15;money+=pay;toast('ステージ大成功！',`投げ銭 +$${pay}`);sfx.beep([523,659,784,1046,1318]);say(player,'ありがとう〜！',2.2,'me');}
+  else toast('ステージ中断','また踊ろう');}
+function updateStage(dt){stage.cd=Math.max(0,stage.cd-dt);if(!stage.on)return;
+  const beat=stageBeat();
+  if(player.mode!=='foot'||bustedT>0){endStage(false);return;}
+  if(beat>=stage.len){endStage(true);return;}
+  if(beat<0){animAndroid(playerMesh,0,0,false,dt);}
+  else{const yaw=animIdol(playerMesh,beat,dt,1);playerMesh.rotation.y=player.h+yaw;
+    const mi=Math.floor(beat/4)%8;if(mi!==stage.lastM){stage.lastM=mi;hintMsg(`${mi+1}/8　${IDOL_MOVES[mi]}`);}}
+  stage.cheer-=dt;if(stage.cheer<=0&&beat>0){stage.cheer=MR(0.8,1.6);const f=stage.fans.filter(p=>p.state==='fan');if(f.length)say(mpick(f),mpick(['キャー！','かわいい！','センター！','もう一回！','ペンライト持ってくればよかった','推せる…！','👏👏']),1.6);}}
 // --- giant beach balls ---
 const BALL_R=1.6,balls=[];
 {const c=cv(256);c.height=128;const g=c.getContext('2d');const cols=['#ff4b5c','#ffffff','#ffd23f','#2fa8ff','#ffffff','#38d39f'];
@@ -1123,6 +1187,26 @@ const sfx={ctx:null,
     o.connect(g).connect(this.master);o.start(t0);o.stop(t0+0.2);},
   tune(){if(!this.ctx)return;const C=this.ctx,n=[523,659,784,659,880,784,659,784],t0=C.currentTime+0.05;
     n.forEach((fr,i)=>{const o=C.createOscillator(),g=C.createGain(),t=t0+i*0.13;o.type='triangle';o.frequency.value=fr;g.gain.setValueAtTime(0.09,t);g.gain.exponentialRampToValueAtTime(0.001,t+0.12);o.connect(g).connect(this.master);o.start(t);o.stop(t+0.13);});},
+  song(t0){if(!this.ctx)return null;const C=this.ctx,out=C.createGain();out.gain.value=0.9;out.connect(this.master);const B=0.5;
+    const env=(node,t,a,d,v)=>{node.gain.setValueAtTime(0.0001,t);node.gain.exponentialRampToValueAtTime(v,t+a);node.gain.exponentialRampToValueAtTime(0.0001,t+a+d);};
+    const tone=(type,f,t,d,v,dest=out)=>{const o=C.createOscillator(),g=C.createGain();o.type=type;o.frequency.value=f;env(g,t,0.008,d,v);o.connect(g).connect(dest);o.start(t);o.stop(t+d+0.05);};
+    const noise=(t,d,v,hp)=>{const s=C.createBufferSource();s.buffer=this.noise;const f=C.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=C.createGain();env(g,t,0.002,d,v);s.connect(f).connect(g).connect(out);s.start(t);s.stop(t+d+0.05);};
+    const kick=t=>{const o=C.createOscillator(),g=C.createGain();o.frequency.setValueAtTime(150,t);o.frequency.exponentialRampToValueAtTime(45,t+0.12);env(g,t,0.003,0.22,0.5);o.connect(g).connect(out);o.start(t);o.stop(t+0.3);};
+    const lp=C.createBiquadFilter();lp.type='lowpass';lp.frequency.value=1800;lp.connect(out);
+    // chords: Fmaj7 - G - Em7 - Am (original progression), 4 beats each, twice
+    const roots=[43.65,49,41.2,55],chords=[[349.2,440,523.3,659.3],[392,493.9,587.3,740],[329.6,392,493.9,587.3],[440,523.3,659.3,784]];
+    // original hook melody (semitones from C5) per 2-bar phrase, 8th-note grid; null = rest
+    const mel=[12,null,9,7,9,null,12,14, 11,null,7,null,9,11,7,null, 7,9,null,12,11,null,9,7, 9,null,null,12,14,12,9,null];
+    for(let i=0;i<32;i++){const t=t0+i*B,bar=Math.floor(i/4)%4;
+      kick(t);if(i%4===1||i%4===3){noise(t,0.14,0.22,1200);tone('triangle',180,t,0.08,0.12);}
+      noise(t+B/2,0.04,0.07,7000);noise(t,0.03,0.04,7000);
+      tone('sawtooth',roots[bar]*2,t,0.2,0.16,lp);tone('sawtooth',roots[bar]*2,t+B/2,0.18,0.12,lp);
+      if(i%2===0)for(const f of chords[bar])tone('square',f/2,t+B/2,0.09,0.018);
+      for(let h=0;h<2;h++){const n=mel[(i*2+h)%32];if(n!==null&&i>=8)tone('triangle',523.25*Math.pow(2,(n-12)/12),t+h*B/2,0.2,0.085);}}
+    // count-in "pop" and riser
+    tone('sine',880,t0-0.25,0.08,0.05);
+    return out;},
+  stopSong(g){if(!g||!this.ctx)return;const t=this.ctx.currentTime;g.gain.setValueAtTime(g.gain.value,t);g.gain.linearRampToValueAtTime(0,t+0.3);setTimeout(()=>g.disconnect(),400);},
   splat(){if(!this.ctx)return;const C=this.ctx,o=C.createOscillator(),g=C.createGain(),t0=C.currentTime;o.type='sawtooth';
     o.frequency.setValueAtTime(320,t0);o.frequency.exponentialRampToValueAtTime(60,t0+0.7);g.gain.setValueAtTime(0.12,t0);g.gain.exponentialRampToValueAtTime(0.001,t0+0.75);
     const f=C.createBiquadFilter();f.type='lowpass';f.frequency.value=900;o.connect(f).connect(g).connect(this.master);o.start(t0);o.stop(t0+0.8);},
@@ -1174,7 +1258,8 @@ function onPress(code){if(state!=='play')return;
   if(code==='KeyR'){raining=!raining;toast(raining?'雨':'晴れ',raining?'路面が濡れて滑りやすくなる':'天気が回復した');}
   if(code==='KeyQ'){qi=(qi+2)%3;applyQuality();autoQ=-1;toast('画質：'+QNAME[qi],'');}
   if(code==='KeyC')camFar=!camFar;
-  if(code==='KeyH')hornParty();}
+  if(code==='KeyH')hornParty();
+  if(code==='KeyG'){if(stage.on)endStage(false);else startStage();}}
 function toggleCar(){
   if(player.mode==='foot'){let best=null,bd=5;for(const c of cars){const d=Math.hypot(c.x-player.x,c.z-player.z);if(d<bd){bd=d;best=c;}}if(!best)return;
     if(best.mode==='traffic'||best.mode==='police'){const p=peds.reduce((a,b)=>Math.hypot(b.x-player.x,b.z-player.z)>Math.hypot(a.x-player.x,a.z-player.z)?b:a);
@@ -1280,8 +1365,10 @@ function update(dt){
       const g=groundH(player.x,player.z);player.vy-=24*dt;player.y+=player.vy*dt;if(player.y<=g){if(player.vy<-6)puddingHit(-player.vy*0.9);player.y=g;player.vy=0;if(keys.Space)player.vy=7.5;}
       for(const c of cars)for(const [cx,cz] of carCircles(c)){const ddx=player.x-cx,ddz=player.z-cz,d=Math.hypot(ddx,ddz);if(d<CR+0.45&&d>0){player.x+=ddx/d*(CR+0.45-d);player.z+=ddz/d*(CR+0.45-d);}}
       const spd=Math.hypot(player.vx,player.vz);player.phase+=dt*(spd>4.5?spd*1.25:spd*2.05);if(l>0.04||player.y>g+0.05)player.danceT=0;
-      if(player.danceT>0){player.danceT-=dt;if(player.danceS===2)player.h+=dt*4;animDance(playerMesh,clock,dt,player.danceS);}else animAndroid(playerMesh,player.phase,spd,player.y>g+0.05,dt);
-      playerMesh.position.set(player.x,player.y,player.z);playerMesh.rotation.y=player.h;player.speed=spd;}}
+      if(stage.on&&(l>0.04||keys.Space))endStage(false);
+      if(stage.on){playerMesh.position.set(player.x,player.y,player.z);player.speed=0;}
+      else if(player.danceT>0){player.danceT-=dt;if(player.danceS===2)player.h+=dt*4;animDance(playerMesh,clock,dt,player.danceS);}else animAndroid(playerMesh,player.phase,spd,player.y>g+0.05,dt);
+      if(!stage.on){playerMesh.position.set(player.x,player.y,player.z);playerMesh.rotation.y=player.h;player.speed=spd;}}}
   const pc=policeCars(),obstacles=[...cars];if(player.mode==='foot')obstacles.push({x:player.x,z:player.z});
   for(const c of cars){
     if(c.mode==='traffic'){if(Math.abs(c.x-P.x)+Math.abs(c.z-P.z)<500)c.traffic(dt,obstacles);}
@@ -1333,8 +1420,9 @@ function update(dt){
   else{
     const inCar=player.mode==='car',sp=inCar?player.car.speed:0;
     if(inCar){const c=player.car;if(clock-mouseT>1.3){const want=c.fwd()<-3?c.h+Math.PI:c.h;camYaw+=wrapA(want-camYaw)*Math.min(1,dt*(2+sp*0.05));camPitch=lerp(camPitch,0.18,Math.min(1,dt*1.5));}camTarget.set(c.x,c.y+1.6,c.z);}
+    else if(stage.on){if(clock-mouseT>1.3){camYaw+=wrapA(player.h+Math.PI+Math.sin(clock*0.35)*0.35-camYaw)*Math.min(1,dt*1.5);camPitch=lerp(camPitch,0.12,Math.min(1,dt*1.5));}camTarget.set(player.x,player.y+1.2,player.z);}
     else{if(clock-mouseT>1.3&&(keys.KeyW||keys.ArrowUp||(stick.on&&stick.y<-0.5)))camYaw+=wrapA(player.h-camYaw)*Math.min(1,dt*1.6);camTarget.set(player.x,player.y+1.6,player.z);}
-    const dist=(inCar?7.8+sp*0.05:4.2)*(camFar?1.7:1);
+    const dist=(inCar?7.8+sp*0.05:stage.on?7.5:4.2)*(camFar?1.7:1);
     camPos.set(camTarget.x-Math.sin(camYaw)*Math.cos(camPitch)*dist,camTarget.y+Math.sin(camPitch)*dist+(inCar?0.7:0.3),camTarget.z-Math.cos(camYaw)*Math.cos(camPitch)*dist);
     const dir=camPos.clone().sub(camTarget),len=dir.length();dir.normalize();ray.set(camTarget,dir);ray.far=len;
     const hit=ray.intersectObjects(buildingMeshes,false)[0];if(hit)camPos.copy(camTarget).addScaledVector(dir,Math.max(1,hit.distance-0.6));
@@ -1343,7 +1431,7 @@ function update(dt){
     camera.position.copy(camPos);camera.lookAt(camTarget);
     camera.fov=lerp(camera.fov,(camera.aspect<1?80:62)+Math.min(sp,55)*0.3,Math.min(1,dt*3));camera.updateProjectionMatrix();}
   updateBalls(dt);
-  if(state==='play'){tipCD=Math.max(0,tipCD-dt);ambientChat(dt);updatePudding(dt);}
+  if(state==='play'){tipCD=Math.max(0,tipCD-dt);ambientChat(dt);updatePudding(dt);updateStage(dt);}
   updateBubbles(dt);
   updateEnv(dt,state==='title'?camTarget:P);updateRain(clock);
   if(state==='play'){
@@ -1371,7 +1459,7 @@ window.__booted=true;$('loading').remove();
 requestAnimationFrame(frame);
 $('start').onclick=()=>{sfx.init();timeOfDay=16.6;envTimer=0;state='play';document.body.classList.remove('title');document.body.classList.add('playing');if(TOUCH&&!STANDALONE){try{const de=document.documentElement;(de.requestFullscreen?de.requestFullscreen({navigationUI:'hide'}):de.webkitRequestFullscreen?.())?.then?.(()=>screen.orientation?.lock?.('landscape')?.catch?.(()=>{}))?.catch?.(()=>{});}catch(e){}}$('overlay').style.display='none';camYaw=Math.PI;camera.fov=camera.aspect<1?80:62;lockPtr();
   toast('NEON BAY へようこそ',TOUCH?'近くのピンクの車に近づいて ⇄ で乗ろう':'近くのピンクの車に近づいて F で乗ろう');};
-window.__game={player,cars,peds,jobs,balls,say,hornParty,startJob,get job(){return job},get heat(){return heat},set heat(v){heat=v},keys,toggleCar,setTime:t=>{timeOfDay=t;envTimer=0;},setRain:v=>{raining=v;wetness=v?1:0;},setQ:v=>{qi=v;applyQuality();autoQ=-1;},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles})};
+window.__game={player,cars,peds,jobs,balls,say,hornParty,startJob,stage,startStage,get job(){return job},get heat(){return heat},set heat(v){heat=v},keys,toggleCar,setTime:t=>{timeOfDay=t;envTimer=0;},setRain:v=>{raining=v;wetness=v?1:0;},setQ:v=>{qi=v;applyQuality();autoQ=-1;},info:()=>({calls:renderer.info.render.calls,tris:renderer.info.render.triangles})};
 </script>
 </body>
 </html>
